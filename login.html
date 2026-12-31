@@ -38,8 +38,16 @@
     .sl-flow.is-ready { opacity: 1; }
     .sl-aside::before {
       content: ''; position: absolute; inset: 0; z-index: -2; pointer-events: none;
-      background: radial-gradient(ellipse 50% 24% at 50% 31%, rgba(2,3,6,0.9), rgba(2,3,6,0.55) 55%, transparent 80%),
-                  radial-gradient(ellipse 120% 90% at 50% 50%, transparent 55%, rgba(2,3,6,0.85) 100%);
+      background:
+        radial-gradient(ellipse 50% 24% at 50% 31%, rgba(2,3,6,0.9), rgba(2,3,6,0.55) 55%, transparent 80%),
+        radial-gradient(ellipse 120% 90% at 50% 50%, transparent 55%, rgba(2,3,6,0.85) 100%);
+    }
+    .sl-aside::after {
+      content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+      background-image: radial-gradient(rgba(148,163,184,0.14) 1px, transparent 1px);
+      background-size: 24px 24px;
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, #000 35%, transparent 100%);
     }
     .sl-brand { display: inline-flex; align-items: center; gap: 0.75rem; text-decoration: none; }
     .sl-brand__mark {
@@ -64,6 +72,9 @@
     .sl-object { position: relative; width: 14.5rem; margin-top: 2rem; }
     .sl-object__float { animation: sl-float 10s ease-in-out infinite; }
     @keyframes sl-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    .sl-spark { stroke-dasharray: 28 190; stroke-dashoffset: 0; animation: sl-spark 4.6s linear infinite; }
+    .sl-spark--alt { stroke-dasharray: 22 180; animation-duration: 5.8s; animation-direction: reverse; }
+    @keyframes sl-spark { to { stroke-dashoffset: -218; } }
     .sl-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin-top: 2rem; max-width: 30rem; }
     .sl-chip { display: inline-flex; align-items: center; gap: 0.45rem; border-radius: 9999px; border: 1px solid rgba(255,255,255,0.09); background: rgba(10,14,22,0.72); padding: 0.42rem 0.85rem; font-size: 12px; font-weight: 600; color: #cbd5e1; }
     .sl-chip i { font-size: 11px; color: #38bdf8; }
@@ -80,28 +91,80 @@
     .sl-subtitle { margin: 0.4rem 0 0; font-size: 13.5px; color: var(--sl-muted); }
     .sl-form { margin-top: 1.65rem; display: flex; flex-direction: column; gap: 1.1rem; }
     .sl-label { display: block; margin: 0 0 0.4rem 0.15rem; font-size: 12.5px; font-weight: 700; color: var(--sl-ink-soft); }
-    .sl-field { position: relative; display: flex; align-items: center; height: 3.25rem; border-radius: 0.85rem; border: 1.5px solid var(--sl-line); background: #f8fafc; transition: 180ms ease; }
+    .sl-field { position: relative; display: flex; align-items: center; height: 3.4rem; border-radius: 0.9rem; border: 1.5px solid var(--sl-line); background: #f8fafc; transition: 180ms ease; }
     .sl-field:focus-within { border-color: var(--sl-accent); background: #fff; box-shadow: 0 0 0 4px rgba(60,141,188,0.13); }
+    .sl-field.is-valid { border-color: #16a34a; background: #fff; }
+    .sl-field.is-invalid { border-color: #dc2626; background: #fef2f2; box-shadow: 0 0 0 4px rgba(220,38,38,0.1); }
+    .sl-field.is-shaking { animation: sl-shake 340ms ease; }
+    @keyframes sl-shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 50% { transform: translateX(5px); } 75% { transform: translateX(-3px); } }
     .sl-field__icon { position: absolute; left: 1rem; color: var(--sl-faint); font-size: 14px; pointer-events: none; }
-    .sl-input { width: 100%; height: 100%; border: 0; border-radius: 0.85rem; background: transparent; padding: 0 2.9rem 0 2.85rem; font: inherit; font-size: 14px; color: var(--sl-ink); outline: none; }
+    .sl-input { width: 100%; height: 100%; border: 0; border-radius: 0.9rem; background: transparent; padding: 0 2.9rem 0 2.85rem; font: inherit; font-size: 14px; color: var(--sl-ink); outline: none; }
     .sl-reveal { position: absolute; right: 0.45rem; height: 2.3rem; width: 2.3rem; border: 0; border-radius: 0.65rem; background: transparent; color: var(--sl-faint); cursor: pointer; }
     .sl-reveal:hover { color: var(--sl-accent); background: rgba(60,141,188,0.09); }
     .sl-row { display: flex; align-items: center; justify-content: space-between; font-size: 13px; }
-    .sl-remember { display: inline-flex; align-items: center; gap: 0.5rem; color: #475569; cursor: pointer; }
+    .sl-check { display: inline-flex; align-items: center; gap: 0.5rem; color: #475569; cursor: pointer; user-select: none; }
+    .sl-check input { position: absolute; opacity: 0; width: 0; height: 0; }
+    .sl-check__box {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 1.05rem; height: 1.05rem; border-radius: 0.35rem;
+      border: 1.5px solid #cbd5e1; background: #fff; color: #fff; font-size: 10px; transition: 150ms ease;
+    }
+    .sl-check input:checked + .sl-check__box { border-color: var(--sl-accent); background: var(--sl-accent); }
     .sl-link { border: 0; background: none; padding: 0; font: inherit; font-size: 13px; font-weight: 700; color: #2471a3; cursor: pointer; text-decoration: none; }
     .sl-link:hover { text-decoration: underline; }
     .sl-btn {
-      display: flex; width: 100%; height: 3.15rem; align-items: center; justify-content: center; gap: 0.55rem;
-      border: 0; border-radius: 0.85rem; font: inherit; font-size: 14.5px; font-weight: 700; color: #fff;
-      cursor: pointer; background: var(--sl-accent); transition: 170ms ease;
+      position: relative; overflow: hidden;
+      display: flex; width: 100%; height: 3.25rem; align-items: center; justify-content: center; gap: 0.55rem;
+      border: 0; border-radius: 0.9rem; font: inherit; font-size: 14.5px; font-weight: 700; color: #fff;
+      cursor: pointer; background: linear-gradient(135deg, #3c8dbc 0%, #2b6f96 100%); transition: 170ms ease;
     }
-    .sl-btn:hover { background: var(--sl-accent-deep); }
+    .sl-btn::after {
+      content: ''; position: absolute; inset: 0; transform: translateX(-120%);
+      background: linear-gradient(110deg, transparent 25%, rgba(255,255,255,0.28) 50%, transparent 75%);
+      transition: transform 650ms ease;
+    }
+    .sl-btn:hover::after { transform: translateX(120%); }
+    .sl-btn:hover { filter: brightness(1.05); }
     .sl-help { border-radius: 0.9rem; border: 1px solid var(--sl-line); background: #f8fafc; padding: 0.85rem 1rem; font-size: 12.5px; color: var(--sl-muted); }
     .sl-msg { margin: 0.4rem 0 0 0.2rem; font-size: 12px; font-weight: 600; color: #dc2626; }
+    .sl-caps { margin: 0.35rem 0 0 0.2rem; font-size: 11.5px; font-weight: 600; color: #d97706; }
     .sl-switch { margin-top: 1.25rem; text-align: center; font-size: 13px; color: var(--sl-muted); }
-    .sl-foot { display: flex; justify-content: center; gap: 1rem; margin-top: 1.5rem; font-size: 12px; color: var(--sl-faint); }
+    .sl-foot { display: flex; justify-content: center; gap: 1rem; margin-top: 1.25rem; font-size: 12px; color: var(--sl-faint); }
     .sl-foot a { color: inherit; text-decoration: none; font-weight: 600; }
     .sl-foot a:hover { color: #2471a3; }
+
+    .ud-backdrop {
+      position: fixed; inset: 0; z-index: 9999; display: flex; align-items: center; justify-content: center;
+      padding: 1rem; background: rgba(2, 6, 23, 0.65); backdrop-filter: blur(4px);
+    }
+    .ud-card {
+      width: 100%; max-width: 440px; background: #fff; border-radius: 1rem; overflow: hidden;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4); animation: ud-pop 200ms ease-out;
+    }
+    @keyframes ud-pop { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: scale(1); } }
+    .ud-head {
+      background: linear-gradient(135deg, #0b1120 0%, #1e3a8a 55%, #2563eb 100%);
+      padding: 0.9rem 1.25rem; display: flex; align-items: center; justify-content: space-between;
+    }
+    .ud-pill {
+      display: inline-flex; align-items: center; gap: 0.4rem; font-size: 12px; font-weight: 600;
+      padding: 0.25rem 0.7rem; border-radius: 999px; background: rgba(255,255,255,0.16);
+      color: #fff; border: 1px solid rgba(255,255,255,0.25);
+    }
+    .ud-close {
+      border: 0; background: transparent; color: rgba(255,255,255,0.85); font-size: 1.15rem; cursor: pointer; padding: 0.2rem;
+    }
+    .ud-close:hover { color: #fff; }
+    .ud-body { padding: 1.4rem; text-align: center; }
+    .ud-stage {
+      background: linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%); border: 1px solid var(--sl-line);
+      border-radius: 0.75rem; padding: 0.8rem; min-height: 160px; display: flex; align-items: center; justify-content: center; margin-bottom: 1rem;
+    }
+    .ud-stage img { max-height: 200px; width: 100%; object-fit: contain; border-radius: 0.5rem; }
+    .ud-meta {
+      display: flex; justify-content: center; gap: 0.6rem; font-size: 12px; color: var(--sl-muted);
+      background: #f8fafc; border: 1px solid var(--sl-line); border-radius: 0.5rem; padding: 0.4rem 0.75rem; margin: 0.85rem 0 1.15rem;
+    }
   </style>
 </head>
 <body>
@@ -119,7 +182,7 @@
         <span>from one panel.</span>
       </h1>
       <p class="sl-lede">
-        Sign in to manage investors, manpower recruitment, real estate installments, construction ERP, hotel & rental revenue sharing, and internal digital wallets.
+        Sign in to manage investors, manpower recruitment, real estate installments, construction ERP, hotel &amp; rental revenue sharing, and internal digital wallets.
       </p>
       <div class="sl-object" aria-hidden="true">
         <div class="sl-object__float">
@@ -136,6 +199,8 @@
             <path d="M30 65 L120 110 L120 180 L30 135 Z" fill="rgba(14,165,233,0.12)"/>
             <path d="M120 110 L210 65 L210 135 L120 180 Z" fill="rgba(251,146,60,0.14)"/>
             <path fill="none" stroke="url(#g-edge)" stroke-width="2" d="M120 20 L210 65 L120 110 L30 65 Z M30 65 V135 L120 180 L210 135 V65 M120 110 V180"/>
+            <path class="sl-spark" fill="none" stroke="#bae6fd" stroke-width="2.5" stroke-linecap="round" d="M120 20 L210 65 L120 110 L30 65 Z"/>
+            <path class="sl-spark sl-spark--alt" fill="none" stroke="#fdba74" stroke-width="2" stroke-linecap="round" d="M30 135 L120 180 L210 135"/>
           </svg>
         </div>
       </div>
@@ -165,7 +230,7 @@
       <form class="sl-form" id="loginForm" novalidate>
         <div>
           <label for="loginEmail" class="sl-label">Username or Email</label>
-          <div class="sl-field">
+          <div class="sl-field" id="emailField">
             <span class="sl-field__icon"><i class="fa-regular fa-envelope"></i></span>
             <input id="loginEmail" type="text" class="sl-input" placeholder="superadmin or name@example.com" required>
           </div>
@@ -174,18 +239,23 @@
 
         <div>
           <label for="loginPassword" class="sl-label">Password</label>
-          <div class="sl-field">
+          <div class="sl-field" id="pwdField">
             <span class="sl-field__icon"><i class="fa-solid fa-lock"></i></span>
             <input id="loginPassword" type="password" class="sl-input" placeholder="Your account password" required>
             <button type="button" class="sl-reveal" id="togglePwd" aria-label="Show password">
               <i class="fa-regular fa-eye"></i>
             </button>
           </div>
+          <p class="sl-caps" id="capsHint" hidden><i class="fa-solid fa-triangle-exclamation"></i> Caps Lock is on</p>
           <p class="sl-msg" id="pwdErr" hidden></p>
         </div>
 
         <div class="sl-row">
-          <label class="sl-remember"><input type="checkbox" id="remember"> Keep me signed in</label>
+          <label class="sl-check">
+            <input type="checkbox" id="remember">
+            <span class="sl-check__box"><i class="fa-solid fa-check"></i></span>
+            <span>Keep me signed in</span>
+          </label>
           <button type="button" class="sl-link" id="helpBtn">Forgot password?</button>
         </div>
 
@@ -209,12 +279,85 @@
   </section>
 </div>
 
+<div class="ud-backdrop" id="udModal" role="dialog" aria-modal="true" aria-labelledby="udTitle">
+  <div class="ud-card">
+    <div class="ud-head">
+      <span class="ud-pill"><i class="fa-solid fa-triangle-exclamation"></i> Under Development</span>
+      <button type="button" class="ud-close" onclick="document.getElementById('udModal').hidden = true" aria-label="Close">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+    <div class="ud-body">
+      <div class="ud-stage">
+        <img src="assets/uploads/under-development.jpeg" alt="Under Development"
+          onerror="this.hidden=true; document.getElementById('udFallback').hidden=false;">
+        <div id="udFallback" hidden style="font-size:2.4rem; color:#d97706;"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+      </div>
+      <h3 id="udTitle" style="margin:0 0 0.35rem; font-size:1.15rem; font-weight:700;">Authentication Portal Preview</h3>
+      <p style="margin:0; font-size:13px; color:var(--sl-muted);">Sign in &amp; role-based access integration is currently in active UI/UX prototype mode.</p>
+      <div class="ud-meta">
+        <span><i class="fa-regular fa-eye" style="color:var(--sl-accent);margin-right:4px;"></i>Preview Mode</span>
+        <span>•</span>
+        <span><i class="fa-solid fa-layer-group" style="color:var(--sl-accent);margin-right:4px;"></i>UI/UX Prototype</span>
+      </div>
+      <button type="button" class="sl-btn" style="height:2.75rem; font-size:13.5px;" onclick="document.getElementById('udModal').hidden = true">
+        Continue Preview <i class="fa-solid fa-arrow-right"></i>
+      </button>
+    </div>
+  </div>
+</div>
+
 <script>
+  const emailInput = document.getElementById('loginEmail');
+  const pwdInput = document.getElementById('loginPassword');
+  const emailField = document.getElementById('emailField');
+  const pwdField = document.getElementById('pwdField');
+  const capsHint = document.getElementById('capsHint');
+
+  function setFieldState(fieldEl, ok, msgEl, msg) {
+    fieldEl.classList.remove('is-valid', 'is-invalid', 'is-shaking');
+    if (ok) {
+      fieldEl.classList.add('is-valid');
+      msgEl.hidden = true;
+    } else {
+      fieldEl.classList.add('is-invalid');
+      void fieldEl.offsetWidth;
+      fieldEl.classList.add('is-shaking');
+      msgEl.textContent = msg;
+      msgEl.hidden = false;
+    }
+  }
+
+  emailInput.addEventListener('input', () => {
+    if (emailInput.value.trim()) {
+      emailField.classList.remove('is-invalid', 'is-shaking');
+      emailField.classList.add('is-valid');
+      document.getElementById('emailErr').hidden = true;
+    } else {
+      emailField.classList.remove('is-valid');
+    }
+  });
+
+  pwdInput.addEventListener('input', () => {
+    if (pwdInput.value.trim()) {
+      pwdField.classList.remove('is-invalid', 'is-shaking');
+      pwdField.classList.add('is-valid');
+      document.getElementById('pwdErr').hidden = true;
+    } else {
+      pwdField.classList.remove('is-valid');
+    }
+  });
+
+  ['keydown', 'keyup'].forEach(ev => {
+    pwdInput.addEventListener(ev, e => {
+      if (e.getModifierState) capsHint.hidden = !e.getModifierState('CapsLock');
+    });
+  });
+
   document.getElementById('togglePwd').addEventListener('click', function () {
-    const p = document.getElementById('loginPassword');
     const icon = this.querySelector('i');
-    const isText = p.type === 'text';
-    p.type = isText ? 'password' : 'text';
+    const isText = pwdInput.type === 'text';
+    pwdInput.type = isText ? 'password' : 'text';
     icon.className = isText ? 'fa-regular fa-eye' : 'fa-regular fa-eye-slash';
   });
 
@@ -223,42 +366,44 @@
     box.hidden = !box.hidden;
   });
 
-  document.getElementById('loginForm').addEventListener('submit', (e) => {
+  document.getElementById('loginForm').addEventListener('submit', e => {
     e.preventDefault();
-    const email = document.getElementById('loginEmail').value.trim();
-    const pwd = document.getElementById('loginPassword').value.trim();
-    const eErr = document.getElementById('emailErr');
-    const pErr = document.getElementById('pwdErr');
-    eErr.hidden = !!email; eErr.textContent = 'Enter your username or email.';
-    pErr.hidden = !!pwd; pErr.textContent = 'Enter your password.';
+    const email = emailInput.value.trim();
+    const pwd = pwdInput.value.trim();
+    setFieldState(emailField, !!email, document.getElementById('emailErr'), 'Enter your username or email.');
+    setFieldState(pwdField, !!pwd, document.getElementById('pwdErr'), 'Enter your password.');
     if (!email || !pwd) return;
     localStorage.setItem('erp_demo_user', email);
     window.location.href = 'index.html';
   });
 
-  // Animated background flow
   (function () {
     const canvas = document.querySelector('[data-sl-flow]');
     if (!canvas || !canvas.getContext) return;
     const ctx = canvas.getContext('2d');
-    let w = 0, h = 0, t = 0;
+    let w = 0, h = 0, t = 0, mx = 0, my = 0;
     const resize = () => { w = canvas.width = canvas.offsetWidth; h = canvas.height = canvas.offsetHeight; };
-    const bundles = [
+    const TAIL_BANDS = [
       { rgb: '251,146,60', ax: 0.42, ay: 0.24, count: 10, spd: 0.0005 },
       { rgb: '45,212,191', ax: 0.38, ay: 0.26, count: 8, spd: -0.0004 },
       { rgb: '59,130,246', ax: 0.48, ay: 0.2, count: 12, spd: 0.0003 }
     ];
+    canvas.parentElement.addEventListener('pointermove', e => {
+      const r = canvas.getBoundingClientRect();
+      mx = ((e.clientX - r.left) / (r.width || 1) - 0.5) * 24;
+      my = ((e.clientY - r.top) / (r.height || 1) - 0.5) * 18;
+    });
     function draw() {
       ctx.clearRect(0, 0, w, h);
       ctx.globalCompositeOperation = 'lighter';
-      bundles.forEach((b, bi) => {
+      TAIL_BANDS.forEach((b, bi) => {
         for (let i = 0; i < b.count; i++) {
           const s = (i / b.count) * 2 - 1;
           ctx.beginPath();
           for (let k = 0; k <= 64; k++) {
             const a = (k / 64) * Math.PI * 2;
-            const x = w * 0.5 + Math.sin(a + t * b.spd + s * 0.35) * w * b.ax * (1 + s * 0.15);
-            const y = h * 0.5 + Math.sin(2 * a + t * b.spd * 0.6 + bi) * h * b.ay * (1 + s * 0.2);
+            const x = w * 0.5 + mx + Math.sin(a + t * b.spd + s * 0.35) * w * b.ax * (1 + s * 0.15);
+            const y = h * 0.5 + my + Math.sin(2 * a + t * b.spd * 0.6 + bi) * h * b.ay * (1 + s * 0.2);
             k === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
           }
           ctx.strokeStyle = `rgba(${b.rgb},0.16)`;

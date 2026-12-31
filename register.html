@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create Account — Projukti ERP Ecosystem</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" referrerpolicy="no-referrer">
+  <style>
+    :root {
+      --sl-accent: #3c8dbc;
+      --sl-accent-deep: #2b6f96;
+      --sl-ink: #0f172a;
+      --sl-ink-soft: #334155;
+      --sl-muted: #64748b;
+      --sl-faint: #94a3b8;
+      --sl-line: #e2e8f0;
+      --sl-surface: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; background: var(--sl-surface); color: var(--sl-ink);
+      font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    [hidden] { display: none !important; }
+    .sl-shell { display: grid; min-height: 100vh; }
+    @media (min-width: 1024px) { .sl-shell { grid-template-columns: 1.02fr 0.98fr; } }
+
+    .sl-aside {
+      position: relative; display: none; overflow: hidden; flex-direction: column;
+      justify-content: space-between; padding: 3rem 3.25rem; background: #020306; isolation: isolate;
+    }
+    @media (min-width: 1024px) { .sl-aside { display: flex; } }
+    .sl-flow { position: absolute; inset: 0; z-index: -3; width: 100%; height: 100%; opacity: 0; transition: opacity 1200ms ease; }
+    .sl-flow.is-ready { opacity: 1; }
+    .sl-aside::before {
+      content: ''; position: absolute; inset: 0; z-index: -2; pointer-events: none;
+      background:
+        radial-gradient(ellipse 50% 24% at 50% 31%, rgba(2,3,6,0.9), rgba(2,3,6,0.55) 55%, transparent 80%),
+        radial-gradient(ellipse 120% 90% at 50% 50%, transparent 55%, rgba(2,3,6,0.85) 100%);
+    }
+    .sl-aside::after {
+      content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+      background-image: radial-gradient(rgba(148,163,184,0.14) 1px, transparent 1px);
+      background-size: 24px 24px;
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, #000 35%, transparent 100%);
+    }
+    .sl-brand { display: inline-flex; align-items: center; gap: 0.75rem; text-decoration: none; }
+    .sl-brand__mark {
+      display: inline-flex; height: 2.5rem; width: 2.5rem; align-items: center; justify-content: center;
+      border-radius: 0.9rem; font-size: 0.95rem; font-weight: 800; color: #fff;
+      background: linear-gradient(140deg, #4a9ecd 0%, #3c8dbc 52%, #2b6f96 100%);
+      box-shadow: 0 10px 24px -10px rgba(60,141,188,0.9);
+    }
+    .sl-brand__name { font-size: 1.0625rem; font-weight: 700; color: #fff; }
+    .sl-aside__body { display: flex; flex-direction: column; align-items: center; margin: auto 0; padding: 2rem 0; text-align: center; }
+    .sl-pill {
+      display: inline-flex; align-items: center; gap: 0.5rem; border-radius: 9999px;
+      border: 1px solid rgba(56,189,248,0.22); background: rgba(14,165,233,0.08);
+      padding: 0.4rem 0.9rem; font-size: 10.5px; font-weight: 700; letter-spacing: 0.18em;
+      text-transform: uppercase; color: #7dd3fc;
+    }
+    .sl-dot { height: 0.4rem; width: 0.4rem; border-radius: 9999px; background: #22c55e; box-shadow: 0 0 0 3px rgba(34,197,94,0.2); }
+    .sl-headline { margin: 1.5rem 0 0; font-size: clamp(2.2rem, 2.6vw + 1rem, 3.2rem); font-weight: 700; line-height: 1.08; letter-spacing: -0.035em; color: #fff; }
+    .sl-headline > span { display: block; }
+    .sl-headline__lead { background: linear-gradient(100deg, #1e9be6 0%, #4cc3ff 45%, #1e9be6 90%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    .sl-lede { margin: 1.1rem 0 0; max-width: 27rem; font-size: 14.5px; line-height: 1.7; color: #94a3b8; }
+    .sl-object { position: relative; width: 14.5rem; margin-top: 2rem; }
+    .sl-object__float { animation: sl-float 10s ease-in-out infinite; }
+    @keyframes sl-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    .sl-spark { stroke-dasharray: 28 190; stroke-dashoffset: 0; animation: sl-spark 4.6s linear infinite; }
+    .sl-spark--alt { stroke-dasharray: 22 180; animation-duration: 5.8s; animation-direction: reverse; }
+    @keyframes sl-spark { to { stroke-dashoffset: -218; } }
+    .sl-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin-top: 2rem; max-width: 30rem; }
+    .sl-chip { display: inline-flex; align-items: center; gap: 0.45rem; border-radius: 9999px; border: 1px solid rgba(255,255,255,0.09); background: rgba(10,14,22,0.72); padding: 0.42rem 0.85rem; font-size: 12px; font-weight: 600; color: #cbd5e1; }
+    .sl-chip i { font-size: 11px; color: #38bdf8; }
+    .sl-aside__foot { display: flex; align-items: center; gap: 0.85rem; }
+    .sl-rule { height: 1px; flex: 1; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.14), transparent); }
+    .sl-aside__foot span:not(.sl-rule) { font-size: 11.5px; font-weight: 600; color: #64748b; }
+
+    .sl-main { display: flex; align-items: center; justify-content: center; padding: 2.25rem 1.5rem; background: var(--sl-surface); }
+    .sl-col { width: 100%; max-width: 28rem; }
+    .sl-brand--mobile { justify-content: center; width: 100%; margin-bottom: 1.5rem; }
+    .sl-brand--mobile .sl-brand__name { color: var(--sl-ink); }
+    @media (min-width: 1024px) { .sl-brand--mobile { display: none; } }
+    .sl-title { margin: 0; font-size: 1.65rem; font-weight: 700; letter-spacing: -0.025em; }
+    .sl-subtitle { margin: 0.4rem 0 0; font-size: 13.5px; color: var(--sl-muted); }
+    .sl-form { margin-top: 1.4rem; display: flex; flex-direction: column; gap: 0.95rem; }
+    .sl-label { display: block; margin: 0 0 0.35rem 0.15rem; font-size: 12.5px; font-weight: 700; color: var(--sl-ink-soft); }
+    .sl-field { position: relative; display: flex; align-items: center; height: 3.4rem; border-radius: 0.9rem; border: 1.5px solid var(--sl-line); background: #f8fafc; transition: 180ms ease; }
+    .sl-field:focus-within { border-color: var(--sl-accent); background: #fff; box-shadow: 0 0 0 4px rgba(60,141,188,0.13); }
+    .sl-field.is-valid { border-color: #16a34a; background: #fff; }
+    .sl-field.is-invalid { border-color: #dc2626; background: #fef2f2; box-shadow: 0 0 0 4px rgba(220,38,38,0.1); }
+    .sl-field.is-shaking { animation: sl-shake 340ms ease; }
+    @keyframes sl-shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 50% { transform: translateX(5px); } 75% { transform: translateX(-3px); } }
+    .sl-field__icon { position: absolute; left: 1rem; color: var(--sl-faint); font-size: 14px; pointer-events: none; }
+    .sl-input { width: 100%; height: 100%; border: 0; border-radius: 0.9rem; background: transparent; padding: 0 2.9rem 0 2.85rem; font: inherit; font-size: 14px; color: var(--sl-ink); outline: none; }
+    .sl-reveal { position: absolute; right: 0.45rem; height: 2.3rem; width: 2.3rem; border: 0; border-radius: 0.65rem; background: transparent; color: var(--sl-faint); cursor: pointer; }
+    .sl-reveal:hover { color: var(--sl-accent); background: rgba(60,141,188,0.09); }
+    .sl-link { border: 0; background: none; padding: 0; font: inherit; font-size: 13px; font-weight: 700; color: #2471a3; cursor: pointer; text-decoration: none; }
+    .sl-link:hover { text-decoration: underline; }
+    .sl-btn {
+      position: relative; overflow: hidden;
+      display: flex; width: 100%; height: 3.25rem; align-items: center; justify-content: center; gap: 0.55rem;
+      border: 0; border-radius: 0.9rem; font: inherit; font-size: 14.5px; font-weight: 700; color: #fff;
+      cursor: pointer; background: linear-gradient(135deg, #3c8dbc 0%, #2b6f96 100%); transition: 170ms ease; margin-top: 0.25rem;
+    }
+    .sl-btn::after {
+      content: ''; position: absolute; inset: 0; transform: translateX(-120%);
+      background: linear-gradient(110deg, transparent 25%, rgba(255,255,255,0.28) 50%, transparent 75%);
+      transition: transform 650ms ease;
+    }
+    .sl-btn:hover::after { transform: translateX(120%); }
+    .sl-btn:hover { filter: brightness(1.05); }
+    .sl-msg { margin: 0.35rem 0 0 0.2rem; font-size: 12px; font-weight: 600; color: #dc2626; }
+    .sl-caps { margin: 0.35rem 0 0 0.2rem; font-size: 11.5px; font-weight: 600; color: #d97706; }
+    .sl-switch { margin-top: 1.15rem; text-align: center; font-size: 13px; color: var(--sl-muted); }
+    .sl-foot { display: flex; justify-content: center; gap: 1rem; margin-top: 1.15rem; font-size: 12px; color: var(--sl-faint); }
+    .sl-foot a { color: inherit; text-decoration: none; font-weight: 600; }
+    .sl-foot a:hover { color: #2471a3; }
+
+    .ud-backdrop {
+      position: fixed; inset: 0; z-index: 9999; display: flex; align-items: center; justify-content: center;
+      padding: 1rem; background: rgba(2, 6, 23, 0.65); backdrop-filter: blur(4px);
+    }
+    .ud-card {
+      width: 100%; max-width: 440px; background: #fff; border-radius: 1rem; overflow: hidden;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4); animation: ud-pop 200ms ease-out;
+    }
+    @keyframes ud-pop { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: scale(1); } }
+    .ud-head {
+      background: linear-gradient(135deg, #0b1120 0%, #1e3a8a 55%, #2563eb 100%);
+      padding: 0.9rem 1.25rem; display: flex; align-items: center; justify-content: space-between;
+    }
+    .ud-pill {
+      display: inline-flex; align-items: center; gap: 0.4rem; font-size: 12px; font-weight: 600;
+      padding: 0.25rem 0.7rem; border-radius: 999px; background: rgba(255,255,255,0.16);
+      color: #fff; border: 1px solid rgba(255,255,255,0.25);
+    }
+    .ud-close {
+      border: 0; background: transparent; color: rgba(255,255,255,0.85); font-size: 1.15rem; cursor: pointer; padding: 0.2rem;
+    }
+    .ud-close:hover { color: #fff; }
+    .ud-body { padding: 1.4rem; text-align: center; }
+    .ud-stage {
+      background: linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%); border: 1px solid var(--sl-line);
+      border-radius: 0.75rem; padding: 0.8rem; min-height: 160px; display: flex; align-items: center; justify-content: center; margin-bottom: 1rem;
+    }
+    .ud-stage img { max-height: 200px; width: 100%; object-fit: contain; border-radius: 0.5rem; }
+    .ud-meta {
+      display: flex; justify-content: center; gap: 0.6rem; font-size: 12px; color: var(--sl-muted);
+      background: #f8fafc; border: 1px solid var(--sl-line); border-radius: 0.5rem; padding: 0.4rem 0.75rem; margin: 0.85rem 0 1.15rem;
+    }
+  </style>
+</head>
+<body>
+<div class="sl-shell">
+  <section class="sl-aside">
+    <canvas class="sl-flow" data-sl-flow aria-hidden="true"></canvas>
+    <div class="sl-brand">
+      <span class="sl-brand__mark">PE</span>
+      <span class="sl-brand__name">Projukti ERP Ecosystem</span>
+    </div>
+    <div class="sl-aside__body">
+      <span class="sl-pill"><span class="sl-dot"></span> Onboarding</span>
+      <h1 class="sl-headline">
+        <span class="sl-headline__lead">Join the ecosystem</span>
+        <span>in one unified portal.</span>
+      </h1>
+      <p class="sl-lede">
+        Register as an Investor, Worker, Employer Company, or Property Owner to access role-based dashboards, share ledgers, and digital wallets.
+      </p>
+      <div class="sl-object" aria-hidden="true">
+        <div class="sl-object__float">
+          <svg viewBox="0 0 240 200" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="g-edge" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#7dd3fc"/><stop offset="0.55" stop-color="#38bdf8"/><stop offset="1" stop-color="#fb923c"/>
+              </linearGradient>
+              <linearGradient id="g-top" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#38bdf8" stop-opacity="0.32"/><stop offset="1" stop-color="#0c4a6e" stop-opacity="0.08"/>
+              </linearGradient>
+            </defs>
+            <path d="M120 20 L210 65 L120 110 L30 65 Z" fill="url(#g-top)"/>
+            <path d="M30 65 L120 110 L120 180 L30 135 Z" fill="rgba(14,165,233,0.12)"/>
+            <path d="M120 110 L210 65 L210 135 L120 180 Z" fill="rgba(251,146,60,0.14)"/>
+            <path fill="none" stroke="url(#g-edge)" stroke-width="2" d="M120 20 L210 65 L120 110 L30 65 Z M30 65 V135 L120 180 L210 135 V65 M120 110 V180"/>
+            <path class="sl-spark" fill="none" stroke="#bae6fd" stroke-width="2.5" stroke-linecap="round" d="M120 20 L210 65 L120 110 L30 65 Z"/>
+            <path class="sl-spark sl-spark--alt" fill="none" stroke="#fdba74" stroke-width="2" stroke-linecap="round" d="M30 135 L120 180 L210 135"/>
+          </svg>
+        </div>
+      </div>
+      <div class="sl-chips">
+        <span class="sl-chip"><i class="fa-solid fa-chart-pie"></i>Investors</span>
+        <span class="sl-chip"><i class="fa-solid fa-building"></i>Real Estate</span>
+        <span class="sl-chip"><i class="fa-solid fa-helmet-safety"></i>Construction</span>
+        <span class="sl-chip"><i class="fa-solid fa-wallet"></i>Digital Wallet</span>
+      </div>
+    </div>
+    <div class="sl-aside__foot">
+      <span class="sl-rule"></span>
+      <span><i class="fa-solid fa-lock" style="margin-right:0.35rem;"></i> Private workspace · UI/UX Prototype</span>
+      <span class="sl-rule"></span>
+    </div>
+  </section>
+
+  <section class="sl-main">
+    <div class="sl-col">
+      <div class="sl-brand sl-brand--mobile">
+        <span class="sl-brand__mark">PE</span>
+        <span class="sl-brand__name">Projukti ERP Ecosystem</span>
+      </div>
+      <h2 class="sl-title">Create your account</h2>
+      <p class="sl-subtitle">Register for role-based access in the Projukti ERP platform.</p>
+
+      <form class="sl-form" id="registerForm" novalidate>
+        <div>
+          <label for="regName" class="sl-label">Full Name</label>
+          <div class="sl-field" id="nameField">
+            <span class="sl-field__icon"><i class="fa-regular fa-user"></i></span>
+            <input id="regName" type="text" class="sl-input" placeholder="e.g. Anik Mondal" required>
+          </div>
+          <p class="sl-msg" id="nameErr" hidden></p>
+        </div>
+
+        <div>
+          <label for="regRole" class="sl-label">Account Role</label>
+          <div class="sl-field is-valid" id="roleField">
+            <span class="sl-field__icon"><i class="fa-solid fa-id-badge"></i></span>
+            <select id="regRole" class="sl-input">
+              <option value="Investor">Investor</option>
+              <option value="Worker">Worker</option>
+              <option value="Company">Company</option>
+              <option value="Property Owner">Property Owner</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="regEmail" class="sl-label">Email Address</label>
+          <div class="sl-field" id="emailField">
+            <span class="sl-field__icon"><i class="fa-regular fa-envelope"></i></span>
+            <input id="regEmail" type="email" class="sl-input" placeholder="name@example.com" required>
+          </div>
+          <p class="sl-msg" id="emailErr" hidden></p>
+        </div>
+
+        <div>
+          <label for="regPassword" class="sl-label">Password</label>
+          <div class="sl-field" id="pwdField">
+            <span class="sl-field__icon"><i class="fa-solid fa-lock"></i></span>
+            <input id="regPassword" type="password" class="sl-input" placeholder="Minimum 6 characters" required>
+            <button type="button" class="sl-reveal" data-toggle="regPassword" aria-label="Show password">
+              <i class="fa-regular fa-eye"></i>
+            </button>
+          </div>
+          <p class="sl-caps" id="capsHint" hidden><i class="fa-solid fa-triangle-exclamation"></i> Caps Lock is on</p>
+          <p class="sl-msg" id="pwdErr" hidden></p>
+        </div>
+
+        <div>
+          <label for="regConfirm" class="sl-label">Confirm Password</label>
+          <div class="sl-field" id="confirmField">
+            <span class="sl-field__icon"><i class="fa-solid fa-shield-halved"></i></span>
+            <input id="regConfirm" type="password" class="sl-input" placeholder="Re-enter password" required>
+            <button type="button" class="sl-reveal" data-toggle="regConfirm" aria-label="Show confirm password">
+              <i class="fa-regular fa-eye"></i>
+            </button>
+          </div>
+          <p class="sl-msg" id="confirmErr" hidden></p>
+        </div>
+
+        <button type="submit" class="sl-btn">
+          <i class="fa-solid fa-user-plus"></i> Create account
+        </button>
+      </form>
+
+      <div class="sl-switch">
+        Already have an account? <a href="login.html" class="sl-link">Sign in</a>
+      </div>
+      <div class="sl-foot">
+        <a href="index.html"><i class="fa-solid fa-arrow-left"></i> Back to dashboard</a>
+        <span>Projukti Sheba &copy; 2026</span>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="ud-backdrop" id="udModal" role="dialog" aria-modal="true" aria-labelledby="udTitle">
+  <div class="ud-card">
+    <div class="ud-head">
+      <span class="ud-pill"><i class="fa-solid fa-triangle-exclamation"></i> Under Development</span>
+      <button type="button" class="ud-close" onclick="document.getElementById('udModal').hidden = true" aria-label="Close">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+    <div class="ud-body">
+      <div class="ud-stage">
+        <img src="assets/uploads/under-development.jpeg" alt="Under Development"
+          onerror="this.hidden=true; document.getElementById('udFallback').hidden=false;">
+        <div id="udFallback" hidden style="font-size:2.4rem; color:#d97706;"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+      </div>
+      <h3 id="udTitle" style="margin:0 0 0.35rem; font-size:1.15rem; font-weight:700;">Account Registration Preview</h3>
+      <p style="margin:0; font-size:13px; color:var(--sl-muted);">Role-based onboarding &amp; approval workflow is currently in active UI/UX prototype mode.</p>
+      <div class="ud-meta">
+        <span><i class="fa-regular fa-eye" style="color:var(--sl-accent);margin-right:4px;"></i>Preview Mode</span>
+        <span>•</span>
+        <span><i class="fa-solid fa-layer-group" style="color:var(--sl-accent);margin-right:4px;"></i>UI/UX Prototype</span>
+      </div>
+      <button type="button" class="sl-btn" style="height:2.75rem; font-size:13.5px;" onclick="document.getElementById('udModal').hidden = true">
+        Continue Preview <i class="fa-solid fa-arrow-right"></i>
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const regName = document.getElementById('regName');
+  const regRole = document.getElementById('regRole');
+  const regEmail = document.getElementById('regEmail');
+  const regPwd = document.getElementById('regPassword');
+  const regConfirm = document.getElementById('regConfirm');
+  const capsHint = document.getElementById('capsHint');
+
+  function setState(fieldEl, ok, msgEl, msg) {
+    fieldEl.classList.remove('is-valid', 'is-invalid', 'is-shaking');
+    if (ok) {
+      fieldEl.classList.add('is-valid');
+      msgEl.hidden = true;
+    } else {
+      fieldEl.classList.add('is-invalid');
+      void fieldEl.offsetWidth;
+      fieldEl.classList.add('is-shaking');
+      msgEl.textContent = msg;
+      msgEl.hidden = false;
+    }
+  }
+
+  function validateMatch() {
+    const p1 = regPwd.value;
+    const p2 = regConfirm.value;
+    if (!p2) {
+      document.getElementById('confirmField').classList.remove('is-valid', 'is-invalid');
+      document.getElementById('confirmErr').hidden = true;
+      return false;
+    }
+    const ok = p1.length >= 6 && p1 === p2;
+    setState(document.getElementById('confirmField'), ok, document.getElementById('confirmErr'), 'Passwords do not match.');
+    return ok;
+  }
+
+  regName.addEventListener('input', () => {
+    setState(document.getElementById('nameField'), regName.value.trim().length >= 2, document.getElementById('nameErr'), 'Enter your full name.');
+  });
+
+  regEmail.addEventListener('input', () => {
+    const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(regEmail.value.trim());
+    setState(document.getElementById('emailField'), ok, document.getElementById('emailErr'), 'Enter a valid email address.');
+  });
+
+  regPwd.addEventListener('input', () => {
+    setState(document.getElementById('pwdField'), regPwd.value.length >= 6, document.getElementById('pwdErr'), 'Password must be at least 6 characters.');
+    if (regConfirm.value) validateMatch();
+  });
+
+  regConfirm.addEventListener('input', validateMatch);
+
+  [regPwd, regConfirm].forEach(inp => {
+    ['keydown', 'keyup'].forEach(ev => {
+      inp.addEventListener(ev, e => {
+        if (e.getModifierState) capsHint.hidden = !e.getModifierState('CapsLock');
+      });
+    });
+  });
+
+  document.querySelectorAll('[data-toggle]').forEach(btn => {
+    btn.addEventListener('click', function () {
+      const target = document.getElementById(this.getAttribute('data-toggle'));
+      const icon = this.querySelector('i');
+      const isText = target.type === 'text';
+      target.type = isText ? 'password' : 'text';
+      icon.className = isText ? 'fa-regular fa-eye' : 'fa-regular fa-eye-slash';
+    });
+  });
+
+  document.getElementById('registerForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const okName = regName.value.trim().length >= 2;
+    const okEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(regEmail.value.trim());
+    const okPwd = regPwd.value.length >= 6;
+    const okMatch = okPwd && regPwd.value === regConfirm.value;
+
+    setState(document.getElementById('nameField'), okName, document.getElementById('nameErr'), 'Enter your full name.');
+    setState(document.getElementById('emailField'), okEmail, document.getElementById('emailErr'), 'Enter a valid email address.');
+    setState(document.getElementById('pwdField'), okPwd, document.getElementById('pwdErr'), 'Password must be at least 6 characters.');
+    setState(document.getElementById('confirmField'), okMatch, document.getElementById('confirmErr'), 'Passwords do not match.');
+
+    if (!okName || !okEmail || !okPwd || !okMatch) return;
+    localStorage.setItem('erp_demo_user', `${regName.value.trim()} (${regRole.value})`);
+    window.location.href = 'index.html';
+  });
+
+  (function () {
+    const canvas = document.querySelector('[data-sl-flow]');
+    if (!canvas || !canvas.getContext) return;
+    const ctx = canvas.getContext('2d');
+    let w = 0, h = 0, t = 0, mx = 0, my = 0;
+    const resize = () => { w = canvas.width = canvas.offsetWidth; h = canvas.height = canvas.offsetHeight; };
+    const TAIL_BANDS = [
+      { rgb: '251,146,60', ax: 0.42, ay: 0.24, count: 10, spd: 0.0005 },
+      { rgb: '45,212,191', ax: 0.38, ay: 0.26, count: 8, spd: -0.0004 },
+      { rgb: '59,130,246', ax: 0.48, ay: 0.2, count: 12, spd: 0.0003 }
+    ];
+    canvas.parentElement.addEventListener('pointermove', e => {
+      const r = canvas.getBoundingClientRect();
+      mx = ((e.clientX - r.left) / (r.width || 1) - 0.5) * 24;
+      my = ((e.clientY - r.top) / (r.height || 1) - 0.5) * 18;
+    });
+    function draw() {
+      ctx.clearRect(0, 0, w, h);
+      ctx.globalCompositeOperation = 'lighter';
+      TAIL_BANDS.forEach((b, bi) => {
+        for (let i = 0; i < b.count; i++) {
+          const s = (i / b.count) * 2 - 1;
+          ctx.beginPath();
+          for (let k = 0; k <= 64; k++) {
+            const a = (k / 64) * Math.PI * 2;
+            const x = w * 0.5 + mx + Math.sin(a + t * b.spd + s * 0.35) * w * b.ax * (1 + s * 0.15);
+            const y = h * 0.5 + my + Math.sin(2 * a + t * b.spd * 0.6 + bi) * h * b.ay * (1 + s * 0.2);
+            k === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+          }
+          ctx.strokeStyle = `rgba(${b.rgb},0.16)`;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+      });
+      t += 16;
+      requestAnimationFrame(draw);
+    }
+    window.addEventListener('resize', resize);
+    resize();
+    canvas.classList.add('is-ready');
+    draw();
+  })();
+</script>
+</body>
+</html>
