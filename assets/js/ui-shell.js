@@ -50,7 +50,8 @@
       {
         label: 'Core & Investment',
         items: [
-          { key: 'dashboard', label: 'Dashboard', icon: 'bi-grid-1x2-fill', href: `${root}index.html` },
+          { key: 'dashboard', label: 'Dashboard', icon: 'bi-grid-1x2-fill', href: `${root}admin.html` },
+          { key: 'public-home', label: 'Public Website (Front)', icon: 'bi-house-fill', href: `${root}index.html` },
           { key: 'investor', label: 'Investor & Share Transfer', icon: 'bi-arrow-left-right', href: `${portal}investor.html` },
           { key: 'wallet', label: 'Digital Wallet & Ledger', icon: 'bi-wallet2', href: `${portal}wallet.html` }
         ]
@@ -210,7 +211,7 @@
                 <h5 class="fw-bold mb-1" id="underDevTitle">Module Under Development</h5>
                 <p class="text-muted small mb-4" id="underDevMsg">This SRS v1.1 module is currently in active UI/UX &amp; backend integration.</p>
                 <div class="d-flex justify-content-center gap-2 flex-wrap mb-2">
-                  <a href="${root}index.html" class="btn btn-outline-secondary btn-sm px-3"><i class="bi bi-grid-1x2 me-1"></i>Back to Dashboard</a>
+                  <a href="${root}admin.html" class="btn btn-outline-secondary btn-sm px-3"><i class="bi bi-grid-1x2 me-1"></i>Back to Dashboard</a>
                   <button type="button" class="btn btn-primary btn-sm px-4" data-bs-dismiss="modal">Continue Preview<i class="bi bi-arrow-right ms-1"></i></button>
                 </div>
               </div>
@@ -253,7 +254,7 @@
     }
 
     const autoOpenPages = [
-      'index.html',
+      'admin.html',
       'portals/investor.html',
       'portals/manpower.html',
       'portals/real-estate.html',

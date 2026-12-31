@@ -283,7 +283,7 @@
         Already have an account? <a href="login.html" class="sl-link">Sign in</a>
       </div>
       <div class="sl-foot">
-        <a href="index.html"><i class="fa-solid fa-arrow-left"></i> Back to dashboard</a>
+        <a href="admin.html"><i class="fa-solid fa-arrow-left"></i> Back to dashboard</a>
         <span>Projukti Sheba &copy; 2026</span>
       </div>
     </div>
@@ -401,7 +401,7 @@
 
     if (!okName || !okEmail || !okPwd || !okMatch) return;
     localStorage.setItem('erp_demo_user', `${regName.value.trim()} (${regRole.value})`);
-    window.location.href = 'index.html';
+    window.location.href = 'admin.html';
   });
 
   (function () {

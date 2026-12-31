@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Super Admin Dashboard | Multi-Business ERP</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+<div class="app-wrapper">
+  <aside class="sidebar" id="erpSidebar"></aside>
+
+  <main class="main-content">
+    <header class="topbar" id="erpTopbar"></header>
+
+    <div class="content-body">
+      <div class="card border-0 shadow-sm mb-3">
+        <div class="card-body py-2 px-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+          <div class="input-group input-group-sm" style="max-width:340px;">
+            <span class="input-group-text bg-white border-end-0 text-muted"><i class="bi bi-search"></i></span>
+            <input type="text" class="form-control border-start-0" id="globalSearchInput" placeholder="Search transfers, notices, investors..." oninput="renderAdmin()">
+          </div>
+          <div class="d-flex align-items-center gap-2 flex-wrap">
+            <select class="form-select form-select-sm w-auto" id="businessFilter" onchange="renderAdmin()">
+              <option value="all">All Business Units</option>
+              <option value="construction">Projukti Construction Ltd</option>
+              <option value="manpower">Manpower & Recruitment</option>
+              <option value="realestate">Real Estate & Property</option>
+              <option value="hospitality">Hospitality & Rentals</option>
+            </select>
+            <select class="form-select form-select-sm w-auto" id="dateRangeFilter" onchange="renderAdmin()">
+              <option value="q4">Q4 2026 (Oct–Dec)</option>
+              <option value="30d">Last 30 Days</option>
+              <option value="fy26">FY 2026 (Full Year)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-strip mb-4">
+        <div class="kpi-card">
+          <div class="d-flex justify-content-between align-items-start">
+            <div>
+              <div class="kpi-label">Total Investment Capital</div>
+              <p class="kpi-value" id="kpiInvest">-</p>
+            </div>
+            <div class="kpi-icon-box bg-primary-subtle text-primary"><i class="bi bi-bank"></i></div>
+          </div>
+          <span class="trend-pill trend-up"><i class="bi bi-arrow-up-right"></i> +12.4% vs prev</span>
+        </div>
+        <div class="kpi-card">
+          <div class="d-flex justify-content-between align-items-start">
+            <div>
+              <div class="kpi-label">Registered Workers</div>
+              <p class="kpi-value" id="kpiWorkers">-</p>
+            </div>
+            <div class="kpi-icon-box bg-success-subtle text-success"><i class="bi bi-people"></i></div>
+          </div>
+          <span class="trend-pill trend-up"><i class="bi bi-arrow-up-right"></i> +18 this month</span>
+        </div>
+        <div class="kpi-card">
+          <div class="d-flex justify-content-between align-items-start">
+            <div>
+              <div class="kpi-label">Active Properties</div>
+              <p class="kpi-value" id="kpiProps">-</p>
+            </div>
+            <div class="kpi-icon-box bg-info-subtle text-info"><i class="bi bi-buildings"></i></div>
+          </div>
+          <span class="trend-pill trend-neutral"><i class="bi bi-plus-lg"></i> +3 new units</span>
+        </div>
+        <div class="kpi-card">
+          <div class="d-flex justify-content-between align-items-start">
+            <div>
+              <div class="kpi-label">Central Wallet</div>
+              <p class="kpi-value text-primary" id="kpiWallet">-</p>
+            </div>
+            <div class="kpi-icon-box bg-primary-subtle text-primary"><i class="bi bi-wallet2"></i></div>
+          </div>
+          <span class="trend-pill trend-up"><i class="bi bi-shield-check"></i> 100% Liquid</span>
+        </div>
+        <div class="kpi-card">
+          <div class="d-flex justify-content-between align-items-start">
+            <div>
+              <div class="kpi-label">Monthly Rental Revenue</div>
+              <p class="kpi-value" id="kpiRental">-</p>
+            </div>
+            <div class="kpi-icon-box bg-warning-subtle text-warning"><i class="bi bi-cash-coin"></i></div>
+          </div>
+          <span class="trend-pill trend-up"><i class="bi bi-arrow-up-right"></i> +6.2% vs last month</span>
+        </div>
+      </div>
+
+      <div class="row g-4 mb-4">
+        <div class="col-lg-7">
+          <div class="card border-0 shadow-sm h-100">
+            <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+              <h6 class="mb-0 fw-bold">Revenue vs Expense Overview (BDT Lakh)</h6>
+              <span class="badge bg-light text-dark border" id="chartScopeBadge">All Business Units • Q4 2026</span>
+            </div>
+            <div class="card-body">
+              <div class="chart-box"><canvas id="revExpChart"></canvas></div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="card border-0 shadow-sm h-100">
+            <div class="card-header bg-white py-3">
+              <h6 class="mb-0 fw-bold">Capital & Asset Allocation</h6>
+            </div>
+            <div class="card-body d-flex align-items-center">
+              <div class="row w-100 align-items-center g-2">
+                <div class="col-7">
+                  <div class="donut-wrap">
+                    <canvas id="allocChart"></canvas>
+                    <div class="donut-center">
+                      <span class="text-muted" style="font-size:0.72rem;">Total Capital</span>
+                      <strong style="font-size:0.95rem;" id="donutCenterTotal">BDT 1.25 Cr</strong>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-5 small" id="allocLegend"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-8">
+          <div class="card border-0 shadow-sm h-100">
+            <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+              <h6 class="mb-0 fw-bold">Share Transfer Approval Queue (Admin Review)</h6>
+              <span class="badge bg-secondary" id="pendingCount">0 Pending</span>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                  <tr>
+                    <th>Req ID</th>
+                    <th>Seller</th>
+                    <th>Buyer</th>
+                    <th>Qty</th>
+                    <th>Total Value</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="approvalTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="card border-0 shadow-sm h-100">
+            <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+              <h6 class="mb-0 fw-bold">Central Notice Board</h6>
+              <div class="btn-group btn-group-sm" role="group" aria-label="Notice filter">
+                <button type="button" class="btn btn-outline-secondary active" onclick="setNoticeFilter('All', this)">All</button>
+                <button type="button" class="btn btn-outline-danger" onclick="setNoticeFilter('High', this)">High</button>
+                <button type="button" class="btn btn-outline-info" onclick="setNoticeFilter('Normal', this)">Normal</button>
+              </div>
+            </div>
+            <ul class="list-group list-group-flush" id="noticeList"></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div class="modal fade" id="transferDetailsModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h6 class="modal-title fw-bold" id="detailsModalTitle">Share Transfer Request Details</h6>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body" id="detailsModalBody"></div>
+      <div class="modal-footer" id="detailsModalFooter"></div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script src="assets/js/mock-db.js"></script>
+<script src="assets/js/ui-shell.js"></script>
+<script>
+  let noticeFilter = 'All';
+  let revExpChartInstance = null;
+  let allocChartInstance = null;
+  const detailsModal = new bootstrap.Modal(document.getElementById('transferDetailsModal'));
+
+  const chartDatasets = {
+    all: { rev: [28, 34, 41], exp: [18, 21, 24], trend: [26.2, 32.3, 40.0], alloc: [25, 24, 25, 18, 8] },
+    construction: { rev: [15, 19, 23], exp: [10, 12, 14], trend: [14.5, 18.2, 22.1], alloc: [65, 15, 5, 5, 10] },
+    manpower: { rev: [5, 6, 7], exp: [3, 3.5, 4], trend: [4.8, 5.7, 6.8], alloc: [15, 10, 55, 10, 10] },
+    realestate: { rev: [6, 7, 8], exp: [3.5, 4, 4.5], trend: [5.8, 6.8, 7.7], alloc: [20, 60, 5, 5, 10] },
+    hospitality: { rev: [2, 2.5, 3], exp: [1.5, 1.5, 1.8], trend: [1.9, 2.4, 2.9], alloc: [10, 20, 10, 50, 10] }
+  };
+
+  const allocLabels = ['Construction', 'Real Estate', 'Manpower', 'Hospitality', 'Wallet Reserve'];
+  const allocColors = ['#2563eb', '#0ea5e9', '#10b981', '#f59e0b', '#64748b'];
+
+  function setNoticeFilter(val, btn) {
+    noticeFilter = val;
+    btn.parentElement.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderNotices();
+  }
+
+  function renderNotices() {
+    const db = getDB();
+    const q = (document.getElementById('globalSearchInput').value || '').toLowerCase();
+    const filtered = db.notices.filter(n =>
+      (noticeFilter === 'All' || n.priority === noticeFilter) &&
+      (!q || n.title.toLowerCase().includes(q) || n.audience.toLowerCase().includes(q))
+    );
+    document.getElementById('noticeList').innerHTML = filtered.length === 0
+      ? '<li class="list-group-item text-center text-muted py-3">No notices match this filter.</li>'
+      : filtered.map(n => `
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+          <div><strong>${n.title}</strong><br><small class="text-muted">Audience: ${n.audience} | ${n.date}</small></div>
+          <span class="badge ${n.priority === 'High' ? 'bg-danger' : 'bg-info text-dark'}">${n.priority}</span>
+        </li>
+      `).join('');
+  }
+
+  function renderCharts() {
+    const biz = document.getElementById('businessFilter').value;
+    const range = document.getElementById('dateRangeFilter').value;
+    const mult = range === 'fy26' ? 3.6 : range === '30d' ? 0.45 : 1;
+    const labels = range === 'fy26' ? ['Q1-Q2', 'Q3', 'Q4'] : range === '30d' ? ['Week 1', 'Week 2', 'Week 3-4'] : ['Oct 2026', 'Nov 2026', 'Dec 2026'];
+    const data = chartDatasets[biz] || chartDatasets.all;
+
+    const bizLabel = document.getElementById('businessFilter').selectedOptions[0].text;
+    const rangeLabel = document.getElementById('dateRangeFilter').selectedOptions[0].text;
+    document.getElementById('chartScopeBadge').textContent = `${bizLabel} • ${rangeLabel}`;
+
+    const revData = data.rev.map(v => +(v * mult).toFixed(1));
+    const expData = data.exp.map(v => +(v * mult).toFixed(1));
+    const trendData = data.trend.map(v => +(v * mult).toFixed(1));
+
+    if (revExpChartInstance) revExpChartInstance.destroy();
+    revExpChartInstance = new Chart(document.getElementById('revExpChart'), {
+      data: {
+        labels,
+        datasets: [
+          { type: 'bar', label: 'Revenue (BDT Lakh)', data: revData, backgroundColor: '#2563eb', borderRadius: 6, order: 2 },
+          { type: 'bar', label: 'Expense (BDT Lakh)', data: expData, backgroundColor: '#ef4444', borderRadius: 6, order: 3 },
+          { type: 'line', label: 'Net Trend', data: trendData, borderColor: '#0ea5e9', backgroundColor: '#0ea5e9', tension: 0.35, pointRadius: 4, borderWidth: 2, order: 1 }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { position: 'bottom' } },
+        scales: { y: { beginAtZero: true } }
+      }
+    });
+
+    if (allocChartInstance) allocChartInstance.destroy();
+    allocChartInstance = new Chart(document.getElementById('allocChart'), {
+      type: 'doughnut',
+      data: {
+        labels: allocLabels,
+        datasets: [{ data: data.alloc, backgroundColor: allocColors, borderWidth: 0, cutout: '68%' }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } }
+      }
+    });
+
+    document.getElementById('allocLegend').innerHTML = allocLabels.map((lbl, idx) => `
+      <div class="d-flex align-items-center justify-content-between mb-2">
+        <span class="d-flex align-items-center gap-2">
+          <span style="width:10px;height:10px;border-radius:3px;background:${allocColors[idx]};display:inline-block;"></span>
+          <span>${lbl}</span>
+        </span>
+        <strong>${data.alloc[idx]}%</strong>
+      </div>
+    `).join('');
+  }
+
+  function openTransferDetails(reqId) {
+    const db = getDB();
+    const r = db.transferRequests.find(x => x.id === reqId);
+    if (!r) return;
+
+    const seller = db.investors.find(i => i.id === r.sellerId) || { totalShares: 0, reservedShares: 0 };
+    const buyer = db.investors.find(i => i.id === r.buyerId) || { totalShares: 0, reservedShares: 0 };
+    const isPending = r.status === 'Pending Admin Review';
+
+    const sellerAfter = isPending ? seller.totalShares - r.qty : seller.totalShares;
+    const buyerAfter = isPending ? buyer.totalShares + r.qty : buyer.totalShares;
+
+    document.getElementById('detailsModalTitle').textContent = `Share Transfer Request — ${r.id}`;
+    document.getElementById('detailsModalBody').innerHTML = `
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <div class="p-3 bg-light rounded border h-100">
+            <div class="small text-muted mb-1">Seller Balance Impact</div>
+            <div class="fw-bold mb-2">${r.sellerName} (${r.sellerId})</div>
+            <div class="d-flex justify-content-between small"><span>Current Total Shares:</span><strong>${seller.totalShares}</strong></div>
+            <div class="d-flex justify-content-between small"><span>Locked (Pending):</span><strong>${seller.reservedShares}</strong></div>
+            <div class="d-flex justify-content-between small text-danger mt-1"><span>${isPending ? 'Projected After Approval:' : 'Post-Transfer Balance:'}</span><strong>${sellerAfter}</strong></div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="p-3 bg-light rounded border h-100">
+            <div class="small text-muted mb-1">Buyer Balance Impact</div>
+            <div class="fw-bold mb-2">${r.buyerName} (${r.buyerId})</div>
+            <div class="d-flex justify-content-between small"><span>Current Total Shares:</span><strong>${buyer.totalShares}</strong></div>
+            <div class="d-flex justify-content-between small"><span>Shares to Receive:</span><strong>+${r.qty}</strong></div>
+            <div class="d-flex justify-content-between small text-success mt-1"><span>${isPending ? 'Projected After Approval:' : 'Post-Transfer Balance:'}</span><strong>${buyerAfter}</strong></div>
+          </div>
+        </div>
+      </div>
+      <div class="p-3 border rounded small">
+        <div class="row g-2">
+          <div class="col-6"><strong>Business Unit:</strong> ${r.business}</div>
+          <div class="col-6"><strong>Status:</strong> ${r.status}</div>
+          <div class="col-6"><strong>Transfer Qty:</strong> ${r.qty} shares</div>
+          <div class="col-6"><strong>Total Value:</strong> ${formatMoney(r.totalAmount)}</div>
+          <div class="col-6"><strong>Payment Ref:</strong> ${r.paymentRef}</div>
+          <div class="col-6"><strong>Submitted:</strong> ${r.createdAt}</div>
+        </div>
+      </div>
+    `;
+
+    document.getElementById('detailsModalFooter').innerHTML = isPending
+      ? `<button class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+         <button class="btn btn-outline-danger" onclick="detailsModal.hide(); handleDecision('${r.id}','reject')">Reject</button>
+         <button class="btn btn-success" onclick="detailsModal.hide(); handleDecision('${r.id}','approve')">Approve Transfer</button>`
+      : `<button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>`;
+
+    detailsModal.show();
+  }
+
+  function renderAdmin() {
+    const db = getDB();
+    const q = (document.getElementById('globalSearchInput').value || '').toLowerCase();
+    document.getElementById('kpiInvest').textContent = db.kpis.totalInvestment;
+    document.getElementById('kpiWorkers').textContent = db.workers ? db.workers.length + ' / ' + db.kpis.totalWorkers : db.kpis.totalWorkers;
+    document.getElementById('kpiProps').textContent = (db.properties ? db.properties.length : db.kpis.activeProperties) + ' Units';
+    document.getElementById('kpiWallet').textContent = formatMoney(db.kpis.centralWallet);
+    const rentalTotal = (db.rentalSplits || []).reduce((sum, r) => sum + (r.grossAmount || 0), 0) || 4280000;
+    document.getElementById('kpiRental').textContent = formatMoney(rentalTotal);
+    document.getElementById('donutCenterTotal').textContent = formatMoney(12500000);
+
+    const pending = db.transferRequests.filter(r => r.status === 'Pending Admin Review').length;
+    document.getElementById('pendingCount').textContent = `${pending} Pending`;
+
+    const reqs = db.transferRequests.filter(r =>
+      !q || r.id.toLowerCase().includes(q) || r.sellerName.toLowerCase().includes(q) || r.buyerName.toLowerCase().includes(q)
+    );
+
+    const tbody = document.getElementById('approvalTableBody');
+    if (reqs.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="7" class="text-center text-muted py-4">No share transfer requests yet. Go to Investor Portal to submit one.</td></tr>';
+    } else {
+      tbody.innerHTML = reqs.map(r => {
+        const badgeClass = r.status.includes('Pending') ? 'badge-pending' : r.status.includes('Completed') ? 'badge-approved' : 'badge-rejected';
+        const actions = r.status === 'Pending Admin Review'
+          ? `<button class="btn btn-sm btn-outline-primary me-1" onclick="openTransferDetails('${r.id}')">Details</button>
+             <button class="btn btn-sm btn-success me-1" onclick="handleDecision('${r.id}','approve')">Approve</button>
+             <button class="btn btn-sm btn-outline-danger" onclick="handleDecision('${r.id}','reject')">Reject</button>`
+          : `<button class="btn btn-sm btn-outline-primary me-2" onclick="openTransferDetails('${r.id}')">Details</button>
+             <small class="text-muted">${r.adminNote || ''}</small>`;
+        return `<tr>
+          <td><strong>${r.id}</strong></td>
+          <td>${r.sellerName} (${r.sellerId})</td>
+          <td>${r.buyerName} (${r.buyerId})</td>
+          <td>${r.qty}</td>
+          <td>${formatMoney(r.totalAmount)}</td>
+          <td><span class="badge ${badgeClass}">${r.status}</span></td>
+          <td>${actions}</td>
+        </tr>`;
+      }).join('');
+    }
+
+    renderNotices();
+    renderCharts();
+  }
+
+  function handleDecision(id, action) {
+    const reason = action === 'reject' ? prompt('Enter rejection reason:') : '';
+    if (action === 'reject' && reason === null) return;
+    const res = processTransferRequest(id, action, reason);
+    alert(res.msg);
+    renderAdmin();
+  }
+
+  initErpShell({
+    pageTitle: 'Super Admin Dashboard',
+    activeKey: 'dashboard',
+    rightActionsHtml: '<button class="btn btn-sm btn-outline-danger" onclick="resetDemoDB()"> Demo Data</button>',
+    onCurrencyChange: renderAdmin
+  });
+  renderAdmin();
+</script>
+</body>
+</html>
