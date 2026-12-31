@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Investor Portal | Share Transfer</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/app.css">
+</head>
+<body>
+<div class="app-wrapper">
+  <aside class="sidebar">
+    <div class="sidebar-brand">Projukti ERP Ecosystem</div>
+    <nav class="sidebar-nav">
+      <a href="../index.html">Super Admin Dashboard</a>
+      <a href="investor.html" class="active">Investor & Share Transfer</a>
+      <a href="wallet.html">Digital Wallet & Ledger</a>
+      <a href="manpower.html">Manpower & Recruitment</a>
+      <a href="real-estate.html">Real Estate & Installments</a>
+    </nav>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <div class="d-flex align-items-center gap-2">
+        <h5 class="mb-0 fw-bold">Investor Portal & Share Sale Request</h5>
+        <span class="badge bg-warning text-dark">Under Development — UI/UX Prototype</span>
+      </div>
+      <span class="badge bg-primary">Logged in: Anik Mondal (INV-1001)</span>
+    </header>
+
+    <div class="content-body">
+      <div class="row g-3 mb-4" id="shareCards"></div>
+
+      <div class="row g-4">
+        <div class="col-lg-5">
+          <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white py-3"><h6 class="mb-0 fw-bold">Submit Share Sale / Transfer Request</h6></div>
+            <div class="card-body">
+              <form id="transferForm">
+                <div class="mb-3">
+                  <label class="form-label">Selling Investor</label>
+                  <select class="form-select" id="sellerId">
+                    <option value="INV-1001">INV-1001 — Anik Mondal</option>
+                    <option value="INV-1002">INV-1002 — Rahim Uddin</option>
+                  </select>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Buyer Investor ID</label>
+                  <select class="form-select" id="buyerId">
+                    <option value="INV-1002">INV-1002 — Rahim Uddin</option>
+                    <option value="INV-1003">INV-1003 — Karim Ahmed</option>
+                    <option value="INV-1001">INV-1001 — Anik Mondal</option>
+                  </select>
+                </div>
+                <div class="row g-2 mb-3">
+                  <div class="col-6">
+                    <label class="form-label">Share Quantity</label>
+                    <input type="number" class="form-control" id="qty" min="1" value="50" required>
+                  </div>
+                  <div class="col-6">
+                    <label class="form-label">Price / Share (BDT)</label>
+                    <input type="number" class="form-control" id="price" min="1" value="1000" required>
+                  </div>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Payment Reference</label>
+                  <input type="text" class="form-control" id="payRef" placeholder="e.g. BANK-TXN-8832">
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Submit for Admin Approval</button>
+              </form>
+              <div id="formAlert" class="mt-3"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-7">
+          <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white py-3"><h6 class="mb-0 fw-bold">Current Investor Shareholdings</h6></div>
+            <div class="table-responsive">
+              <table class="table align-middle mb-0">
+                <thead class="table-light">
+                  <tr><th>Investor ID</th><th>Name</th><th>Total Shares</th><th>Locked (Pending)</th><th>Available</th></tr>
+                </thead>
+                <tbody id="holdingsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="../assets/js/mock-db.js"></script>
+<script>
+  function renderInvestor() {
+    const db = getDB();
+    const me = db.investors.find(i => i.id === 'INV-1001');
+    const available = me.totalShares - me.reservedShares;
+
+    document.getElementById('shareCards').innerHTML = `
+      <div class="col-md-4"><div class="kpi-card"><div class="kpi-label">Total Shares Owned</div><p class="kpi-value">${me.totalShares}</p></div></div>
+      <div class="col-md-4"><div class="kpi-card"><div class="kpi-label">Reserved / Locked (Pending)</div><p class="kpi-value text-warning">${me.reservedShares}</p></div></div>
+      <div class="col-md-4"><div class="kpi-card"><div class="kpi-label">Available for Transfer</div><p class="kpi-value text-success">${available}</p></div></div>
+    `;
+
+    document.getElementById('holdingsBody').innerHTML = db.investors.map(inv => `
+      <tr>
+        <td><strong>${inv.id}</strong></td>
+        <td>${inv.name}</td>
+        <td>${inv.totalShares}</td>
+        <td><span class="badge badge-locked">${inv.reservedShares}</span></td>
+        <td class="fw-bold text-success">${inv.totalShares - inv.reservedShares}</td>
+      </tr>
+    `).join('');
+  }
+
+  document.getElementById('transferForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const res = submitShareTransfer(
+      document.getElementById('sellerId').value,
+      document.getElementById('buyerId').value,
+      document.getElementById('qty').value,
+      document.getElementById('price').value,
+      document.getElementById('payRef').value
+    );
+    document.getElementById('formAlert').innerHTML = `<div class="alert alert-${res.ok ? 'success' : 'danger'} py-2 mb-0">${res.msg}</div>`;
+    renderInvestor();
+  });
+
+  renderInvestor();
+</script>
+</body>
+</html>
