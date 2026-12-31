@@ -61,7 +61,11 @@
       {
         label: 'Finance & Enterprise',
         items: [
-          { key: 'accounting', label: 'Accounting, HR, CRM & CMS', icon: 'bi-journal-check', href: `${portal}accounting-erp.html` }
+          { key: 'accounting', label: 'Accounting, HR, CRM & CMS', icon: 'bi-journal-check', href: `${portal}accounting-erp.html` },
+          { key: 'reports', label: 'Reports & Analytics', icon: 'bi-bar-chart-line-fill', href: '#', underDev: 'Reports & Analytics', progress: 70 },
+          { key: 'notifications', label: 'Notification Center', icon: 'bi-bell-fill', href: '#', underDev: 'Notification Center', progress: 55 },
+          { key: 'cms', label: 'Public Website & CMS', icon: 'bi-globe2', href: '#', underDev: 'Public Website & CMS', progress: 60 },
+          { key: 'settings', label: 'System Settings', icon: 'bi-gear-fill', href: '#', underDev: 'System Settings', progress: 45 }
         ]
       }
     ];
@@ -80,7 +84,7 @@
           ${navGroups.map(g => `
             <div class="sidebar-section">${g.label}</div>
             ${g.items.map(item => `
-              <a href="${item.href}" class="${opts.activeKey === item.key ? 'active' : ''}">
+              <a href="${item.href}" class="${opts.activeKey === item.key ? 'active' : ''}"${item.underDev ? ` data-under-dev="${item.underDev}" data-progress="${item.progress || 65}"` : ''}>
                 <i class="bi ${item.icon}"></i>
                 <span>${item.label}</span>
               </a>
@@ -163,6 +167,65 @@
           if (typeof opts.onCurrencyChange === 'function') opts.onCurrencyChange(e.target.value);
         });
       }
+    }
+
+    if (!document.getElementById('erpUnderDevModal')) {
+      const modalWrap = document.createElement('div');
+      modalWrap.innerHTML = `
+        <div class="modal fade" id="erpUnderDevModal" tabindex="-1" aria-hidden="true">
+          <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+              <div class="modal-header border-0 pb-0">
+                <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle">Under Development</span>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+              </div>
+              <div class="modal-body text-center px-4 pb-4">
+                <div class="mb-3">
+                  <img id="underDevImg" src="${root}assets/uploads/under-development.png" alt="Under Development" class="img-fluid rounded" style="max-height:140px;object-fit:contain;"
+                    onerror="this.classList.add('d-none'); document.getElementById('underDevFallbackIcon').classList.remove('d-none');">
+                  <div id="underDevFallbackIcon" class="d-none mx-auto rounded-circle bg-warning-subtle text-warning-emphasis d-inline-flex align-items-center justify-content-center" style="width:72px;height:72px;font-size:2rem;">
+                    <i class="bi bi-tools"></i>
+                  </div>
+                </div>
+                <h5 class="fw-bold mb-1" id="underDevTitle">Module Under Development</h5>
+                <p class="text-muted small mb-3" id="underDevMsg">This module is currently being built as part of the Projukti ERP Ecosystem.</p>
+                <div class="d-flex justify-content-between small text-muted mb-1">
+                  <span>Implementation Progress</span>
+                  <strong id="underDevPctLabel">65%</strong>
+                </div>
+                <div class="progress mb-3" style="height:10px;">
+                  <div id="underDevProgressBar" class="progress-bar progress-bar-striped progress-bar-animated bg-primary" role="progressbar" style="width:65%"></div>
+                </div>
+                <button type="button" class="btn btn-secondary btn-sm px-4" data-bs-dismiss="modal">Close</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(modalWrap.firstElementChild);
+    }
+
+    if (!window.__erpShellListenersBound) {
+      window.__erpShellListenersBound = true;
+      document.addEventListener('click', e => {
+        const trigger = e.target.closest('[data-under-dev]');
+        if (!trigger) return;
+        e.preventDefault();
+        window.toggleMobileSidebar(true);
+        const title = trigger.getAttribute('data-under-dev') || 'Module Under Development';
+        const pct = Math.min(100, Math.max(0, parseInt(trigger.getAttribute('data-progress'), 10) || 65));
+        document.getElementById('underDevTitle').textContent = title;
+        document.getElementById('underDevMsg').textContent = `${title} is currently in active UI/UX & backend integration.`;
+        document.getElementById('underDevPctLabel').textContent = `${pct}%`;
+        document.getElementById('underDevProgressBar').style.width = `${pct}%`;
+        if (window.bootstrap && bootstrap.Modal) {
+          bootstrap.Modal.getOrCreateInstance(document.getElementById('erpUnderDevModal')).show();
+        }
+      });
+
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') window.toggleMobileSidebar(true);
+      });
     }
   };
 })();
