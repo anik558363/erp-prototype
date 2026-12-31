@@ -172,31 +172,35 @@
     if (!document.getElementById('erpUnderDevModal')) {
       const modalWrap = document.createElement('div');
       modalWrap.innerHTML = `
-        <div class="modal fade" id="erpUnderDevModal" tabindex="-1" aria-hidden="true">
+        <div class="modal fade under-dev-modal" id="erpUnderDevModal" tabindex="-1" aria-hidden="true">
           <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content border-0 shadow">
-              <div class="modal-header border-0 pb-0">
-                <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle">Under Development</span>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            <div class="modal-content border-0 shadow-lg">
+              <div class="under-dev-header">
+                <span class="under-dev-pill"><i class="bi bi-cone-striped"></i> Under Development</span>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
               </div>
-              <div class="modal-body text-center px-4 pb-4">
-                <div class="mb-3">
-                  <img id="underDevImg" src="${root}assets/uploads/under-development.png" alt="Under Development" class="img-fluid rounded" style="max-height:140px;object-fit:contain;"
+              <div class="modal-body p-2 text-center">
+                <div class="under-dev-stage rounded-3 mb-3">
+                  <img id="underDevImg" src="${root}assets/uploads/under-development.jpeg" alt="Under Development" class="rounded-3"
                     onerror="this.classList.add('d-none'); document.getElementById('underDevFallbackIcon').classList.remove('d-none');">
-                  <div id="underDevFallbackIcon" class="d-none mx-auto rounded-circle bg-warning-subtle text-warning-emphasis d-inline-flex align-items-center justify-content-center" style="width:72px;height:72px;font-size:2rem;">
-                    <i class="bi bi-tools"></i>
+                  <div id="underDevFallbackIcon" class="d-none mx-auto rounded-circle bg-warning-subtle text-warning-emphasis d-inline-flex align-items-center justify-content-center" style="width:76px;height:76px;font-size:2.1rem;">
+                    <i class="bi bi-cone-striped"></i>
                   </div>
                 </div>
                 <h5 class="fw-bold mb-1" id="underDevTitle">Module Under Development</h5>
-                <p class="text-muted small mb-3" id="underDevMsg">This module is currently being built as part of the Projukti ERP Ecosystem.</p>
+                <p class="text-muted small mb-3" id="underDevMsg">This SRS v1.1 module is currently in active UI/UX &amp; backend integration.</p>
+               
                 <div class="d-flex justify-content-between small text-muted mb-1">
                   <span>Implementation Progress</span>
                   <strong id="underDevPctLabel">65%</strong>
                 </div>
-                <div class="progress mb-3" style="height:10px;">
+                <div class="progress mb-4" style="height:9px;">
                   <div id="underDevProgressBar" class="progress-bar progress-bar-striped progress-bar-animated bg-primary" role="progressbar" style="width:65%"></div>
                 </div>
-                <button type="button" class="btn btn-secondary btn-sm px-4" data-bs-dismiss="modal">Close</button>
+                <div class="d-flex justify-content-center gap-2 flex-wrap">
+                  <a href="${root}index.html" class="btn btn-outline-secondary btn-sm px-3"><i class="bi bi-grid-1x2 me-1"></i>Back to Dashboard</a>
+                  <button type="button" class="btn btn-primary btn-sm px-4" data-bs-dismiss="modal">Continue Preview<i class="bi bi-arrow-right ms-1"></i></button>
+                </div>
               </div>
             </div>
           </div>
@@ -205,6 +209,20 @@
       document.body.appendChild(modalWrap.firstElementChild);
     }
 
+    window.showUnderDevModal = function (title, progress) {
+      const modalEl = document.getElementById('erpUnderDevModal');
+      if (!modalEl) return;
+      const modTitle = title || 'Module Under Development';
+      const pct = Math.min(100, Math.max(0, parseInt(progress, 10) || 65));
+      document.getElementById('underDevTitle').textContent = modTitle;
+      document.getElementById('underDevMsg').textContent = `${modTitle} is currently in active UI/UX & backend integration.`;
+      document.getElementById('underDevPctLabel').textContent = `${pct}%`;
+      document.getElementById('underDevProgressBar').style.width = `${pct}%`;
+      if (window.bootstrap && bootstrap.Modal) {
+        bootstrap.Modal.getOrCreateInstance(modalEl).show();
+      }
+    };
+
     if (!window.__erpShellListenersBound) {
       window.__erpShellListenersBound = true;
       document.addEventListener('click', e => {
@@ -212,20 +230,32 @@
         if (!trigger) return;
         e.preventDefault();
         window.toggleMobileSidebar(true);
-        const title = trigger.getAttribute('data-under-dev') || 'Module Under Development';
-        const pct = Math.min(100, Math.max(0, parseInt(trigger.getAttribute('data-progress'), 10) || 65));
-        document.getElementById('underDevTitle').textContent = title;
-        document.getElementById('underDevMsg').textContent = `${title} is currently in active UI/UX & backend integration.`;
-        document.getElementById('underDevPctLabel').textContent = `${pct}%`;
-        document.getElementById('underDevProgressBar').style.width = `${pct}%`;
-        if (window.bootstrap && bootstrap.Modal) {
-          bootstrap.Modal.getOrCreateInstance(document.getElementById('erpUnderDevModal')).show();
-        }
+        window.showUnderDevModal(
+          trigger.getAttribute('data-under-dev'),
+          trigger.getAttribute('data-progress')
+        );
       });
 
       document.addEventListener('keydown', e => {
         if (e.key === 'Escape') window.toggleMobileSidebar(true);
       });
+    }
+
+    const autoOpenPages = [
+      'index.html',
+      'portals/investor.html',
+      'portals/manpower.html',
+      'portals/real-estate.html',
+      'portals/construction.html',
+      'portals/hospitality.html',
+      'portals/wallet.html',
+      'portals/accounting-erp.html'
+    ];
+    const currentPath = window.location.pathname.replace(/\\/g, '/');
+    const shouldAutoOpen = currentPath.endsWith('/') || autoOpenPages.some(p => currentPath.endsWith('/' + p) || currentPath === p);
+
+    if (shouldAutoOpen || document.body.getAttribute('data-auto-under-dev') === 'true') {
+      window.showUnderDevModal(opts.pageTitle || 'Module Under Development', 65);
     }
   };
 })();
