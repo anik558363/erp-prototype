@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in — Projukti ERP Ecosystem</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" referrerpolicy="no-referrer">
+  <style>
+    :root {
+      --sl-accent: #3c8dbc;
+      --sl-accent-deep: #2b6f96;
+      --sl-ink: #0f172a;
+      --sl-ink-soft: #334155;
+      --sl-muted: #64748b;
+      --sl-faint: #94a3b8;
+      --sl-line: #e2e8f0;
+      --sl-surface: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; background: var(--sl-surface); color: var(--sl-ink);
+      font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    [hidden] { display: none !important; }
+    .sl-shell { display: grid; min-height: 100vh; }
+    @media (min-width: 1024px) { .sl-shell { grid-template-columns: 1.02fr 0.98fr; } }
+
+    .sl-aside {
+      position: relative; display: none; overflow: hidden; flex-direction: column;
+      justify-content: space-between; padding: 3rem 3.25rem; background: #020306; isolation: isolate;
+    }
+    @media (min-width: 1024px) { .sl-aside { display: flex; } }
+    .sl-flow { position: absolute; inset: 0; z-index: -3; width: 100%; height: 100%; opacity: 0; transition: opacity 1200ms ease; }
+    .sl-flow.is-ready { opacity: 1; }
+    .sl-aside::before {
+      content: ''; position: absolute; inset: 0; z-index: -2; pointer-events: none;
+      background: radial-gradient(ellipse 50% 24% at 50% 31%, rgba(2,3,6,0.9), rgba(2,3,6,0.55) 55%, transparent 80%),
+                  radial-gradient(ellipse 120% 90% at 50% 50%, transparent 55%, rgba(2,3,6,0.85) 100%);
+    }
+    .sl-brand { display: inline-flex; align-items: center; gap: 0.75rem; text-decoration: none; }
+    .sl-brand__mark {
+      display: inline-flex; height: 2.5rem; width: 2.5rem; align-items: center; justify-content: center;
+      border-radius: 0.9rem; font-size: 0.95rem; font-weight: 800; color: #fff;
+      background: linear-gradient(140deg, #4a9ecd 0%, #3c8dbc 52%, #2b6f96 100%);
+      box-shadow: 0 10px 24px -10px rgba(60,141,188,0.9);
+    }
+    .sl-brand__name { font-size: 1.0625rem; font-weight: 700; color: #fff; }
+    .sl-aside__body { display: flex; flex-direction: column; align-items: center; margin: auto 0; padding: 2rem 0; text-align: center; }
+    .sl-pill {
+      display: inline-flex; align-items: center; gap: 0.5rem; border-radius: 9999px;
+      border: 1px solid rgba(56,189,248,0.22); background: rgba(14,165,233,0.08);
+      padding: 0.4rem 0.9rem; font-size: 10.5px; font-weight: 700; letter-spacing: 0.18em;
+      text-transform: uppercase; color: #7dd3fc;
+    }
+    .sl-dot { height: 0.4rem; width: 0.4rem; border-radius: 9999px; background: #22c55e; box-shadow: 0 0 0 3px rgba(34,197,94,0.2); }
+    .sl-headline { margin: 1.5rem 0 0; font-size: clamp(2.2rem, 2.6vw + 1rem, 3.2rem); font-weight: 700; line-height: 1.08; letter-spacing: -0.035em; color: #fff; }
+    .sl-headline > span { display: block; }
+    .sl-headline__lead { background: linear-gradient(100deg, #1e9be6 0%, #4cc3ff 45%, #1e9be6 90%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    .sl-lede { margin: 1.1rem 0 0; max-width: 27rem; font-size: 14.5px; line-height: 1.7; color: #94a3b8; }
+    .sl-object { position: relative; width: 14.5rem; margin-top: 2rem; }
+    .sl-object__float { animation: sl-float 10s ease-in-out infinite; }
+    @keyframes sl-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    .sl-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin-top: 2rem; max-width: 30rem; }
+    .sl-chip { display: inline-flex; align-items: center; gap: 0.45rem; border-radius: 9999px; border: 1px solid rgba(255,255,255,0.09); background: rgba(10,14,22,0.72); padding: 0.42rem 0.85rem; font-size: 12px; font-weight: 600; color: #cbd5e1; }
+    .sl-chip i { font-size: 11px; color: #38bdf8; }
+    .sl-aside__foot { display: flex; align-items: center; gap: 0.85rem; }
+    .sl-rule { height: 1px; flex: 1; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.14), transparent); }
+    .sl-aside__foot span:not(.sl-rule) { font-size: 11.5px; font-weight: 600; color: #64748b; }
+
+    .sl-main { display: flex; align-items: center; justify-content: center; padding: 2.5rem 1.5rem; background: var(--sl-surface); }
+    .sl-col { width: 100%; max-width: 27.5rem; }
+    .sl-brand--mobile { justify-content: center; width: 100%; margin-bottom: 1.75rem; }
+    .sl-brand--mobile .sl-brand__name { color: var(--sl-ink); }
+    @media (min-width: 1024px) { .sl-brand--mobile { display: none; } }
+    .sl-title { margin: 0; font-size: 1.65rem; font-weight: 700; letter-spacing: -0.025em; }
+    .sl-subtitle { margin: 0.4rem 0 0; font-size: 13.5px; color: var(--sl-muted); }
+    .sl-form { margin-top: 1.65rem; display: flex; flex-direction: column; gap: 1.1rem; }
+    .sl-label { display: block; margin: 0 0 0.4rem 0.15rem; font-size: 12.5px; font-weight: 700; color: var(--sl-ink-soft); }
+    .sl-field { position: relative; display: flex; align-items: center; height: 3.25rem; border-radius: 0.85rem; border: 1.5px solid var(--sl-line); background: #f8fafc; transition: 180ms ease; }
+    .sl-field:focus-within { border-color: var(--sl-accent); background: #fff; box-shadow: 0 0 0 4px rgba(60,141,188,0.13); }
+    .sl-field__icon { position: absolute; left: 1rem; color: var(--sl-faint); font-size: 14px; pointer-events: none; }
+    .sl-input { width: 100%; height: 100%; border: 0; border-radius: 0.85rem; background: transparent; padding: 0 2.9rem 0 2.85rem; font: inherit; font-size: 14px; color: var(--sl-ink); outline: none; }
+    .sl-reveal { position: absolute; right: 0.45rem; height: 2.3rem; width: 2.3rem; border: 0; border-radius: 0.65rem; background: transparent; color: var(--sl-faint); cursor: pointer; }
+    .sl-reveal:hover { color: var(--sl-accent); background: rgba(60,141,188,0.09); }
+    .sl-row { display: flex; align-items: center; justify-content: space-between; font-size: 13px; }
+    .sl-remember { display: inline-flex; align-items: center; gap: 0.5rem; color: #475569; cursor: pointer; }
+    .sl-link { border: 0; background: none; padding: 0; font: inherit; font-size: 13px; font-weight: 700; color: #2471a3; cursor: pointer; text-decoration: none; }
+    .sl-link:hover { text-decoration: underline; }
+    .sl-btn {
+      display: flex; width: 100%; height: 3.15rem; align-items: center; justify-content: center; gap: 0.55rem;
+      border: 0; border-radius: 0.85rem; font: inherit; font-size: 14.5px; font-weight: 700; color: #fff;
+      cursor: pointer; background: var(--sl-accent); transition: 170ms ease;
+    }
+    .sl-btn:hover { background: var(--sl-accent-deep); }
+    .sl-help { border-radius: 0.9rem; border: 1px solid var(--sl-line); background: #f8fafc; padding: 0.85rem 1rem; font-size: 12.5px; color: var(--sl-muted); }
+    .sl-msg { margin: 0.4rem 0 0 0.2rem; font-size: 12px; font-weight: 600; color: #dc2626; }
+    .sl-switch { margin-top: 1.25rem; text-align: center; font-size: 13px; color: var(--sl-muted); }
+    .sl-foot { display: flex; justify-content: center; gap: 1rem; margin-top: 1.5rem; font-size: 12px; color: var(--sl-faint); }
+    .sl-foot a { color: inherit; text-decoration: none; font-weight: 600; }
+    .sl-foot a:hover { color: #2471a3; }
+  </style>
+</head>
+<body>
+<div class="sl-shell">
+  <section class="sl-aside">
+    <canvas class="sl-flow" data-sl-flow aria-hidden="true"></canvas>
+    <div class="sl-brand">
+      <span class="sl-brand__mark">PE</span>
+      <span class="sl-brand__name">Projukti ERP Ecosystem</span>
+    </div>
+    <div class="sl-aside__body">
+      <span class="sl-pill"><span class="sl-dot"></span> Admin Panel</span>
+      <h1 class="sl-headline">
+        <span class="sl-headline__lead">Run the whole business</span>
+        <span>from one panel.</span>
+      </h1>
+      <p class="sl-lede">
+        Sign in to manage investors, manpower recruitment, real estate installments, construction ERP, hotel & rental revenue sharing, and internal digital wallets.
+      </p>
+      <div class="sl-object" aria-hidden="true">
+        <div class="sl-object__float">
+          <svg viewBox="0 0 240 200" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="g-edge" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#7dd3fc"/><stop offset="0.55" stop-color="#38bdf8"/><stop offset="1" stop-color="#fb923c"/>
+              </linearGradient>
+              <linearGradient id="g-top" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#38bdf8" stop-opacity="0.32"/><stop offset="1" stop-color="#0c4a6e" stop-opacity="0.08"/>
+              </linearGradient>
+            </defs>
+            <path d="M120 20 L210 65 L120 110 L30 65 Z" fill="url(#g-top)"/>
+            <path d="M30 65 L120 110 L120 180 L30 135 Z" fill="rgba(14,165,233,0.12)"/>
+            <path d="M120 110 L210 65 L210 135 L120 180 Z" fill="rgba(251,146,60,0.14)"/>
+            <path fill="none" stroke="url(#g-edge)" stroke-width="2" d="M120 20 L210 65 L120 110 L30 65 Z M30 65 V135 L120 180 L210 135 V65 M120 110 V180"/>
+          </svg>
+        </div>
+      </div>
+      <div class="sl-chips">
+        <span class="sl-chip"><i class="fa-solid fa-chart-pie"></i>Investors</span>
+        <span class="sl-chip"><i class="fa-solid fa-building"></i>Real Estate</span>
+        <span class="sl-chip"><i class="fa-solid fa-helmet-safety"></i>Construction</span>
+        <span class="sl-chip"><i class="fa-solid fa-wallet"></i>Digital Wallet</span>
+      </div>
+    </div>
+    <div class="sl-aside__foot">
+      <span class="sl-rule"></span>
+      <span><i class="fa-solid fa-lock" style="margin-right:0.35rem;"></i> Private workspace · UI/UX Prototype</span>
+      <span class="sl-rule"></span>
+    </div>
+  </section>
+
+  <section class="sl-main">
+    <div class="sl-col">
+      <div class="sl-brand sl-brand--mobile">
+        <span class="sl-brand__mark">PE</span>
+        <span class="sl-brand__name">Projukti ERP Ecosystem</span>
+      </div>
+      <h2 class="sl-title">Welcome back</h2>
+      <p class="sl-subtitle">Sign in to access your role-based ERP dashboard.</p>
+
+      <form class="sl-form" id="loginForm" novalidate>
+        <div>
+          <label for="loginEmail" class="sl-label">Username or Email</label>
+          <div class="sl-field">
+            <span class="sl-field__icon"><i class="fa-regular fa-envelope"></i></span>
+            <input id="loginEmail" type="text" class="sl-input" placeholder="superadmin or name@example.com" required>
+          </div>
+          <p class="sl-msg" id="emailErr" hidden></p>
+        </div>
+
+        <div>
+          <label for="loginPassword" class="sl-label">Password</label>
+          <div class="sl-field">
+            <span class="sl-field__icon"><i class="fa-solid fa-lock"></i></span>
+            <input id="loginPassword" type="password" class="sl-input" placeholder="Your account password" required>
+            <button type="button" class="sl-reveal" id="togglePwd" aria-label="Show password">
+              <i class="fa-regular fa-eye"></i>
+            </button>
+          </div>
+          <p class="sl-msg" id="pwdErr" hidden></p>
+        </div>
+
+        <div class="sl-row">
+          <label class="sl-remember"><input type="checkbox" id="remember"> Keep me signed in</label>
+          <button type="button" class="sl-link" id="helpBtn">Forgot password?</button>
+        </div>
+
+        <div id="helpBox" class="sl-help" hidden>
+          Passwords are managed by your Super Admin. Contact your administrator to reset access.
+        </div>
+
+        <button type="submit" class="sl-btn">
+          <i class="fa-solid fa-arrow-right-to-bracket"></i> Sign in
+        </button>
+      </form>
+
+      <div class="sl-switch">
+        New investor or worker? <a href="register.html" class="sl-link">Create an account</a>
+      </div>
+      <div class="sl-foot">
+        <a href="index.html"><i class="fa-solid fa-arrow-left"></i> Back to dashboard</a>
+        <span>Projukti Sheba &copy; 2026</span>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  document.getElementById('togglePwd').addEventListener('click', function () {
+    const p = document.getElementById('loginPassword');
+    const icon = this.querySelector('i');
+    const isText = p.type === 'text';
+    p.type = isText ? 'password' : 'text';
+    icon.className = isText ? 'fa-regular fa-eye' : 'fa-regular fa-eye-slash';
+  });
+
+  document.getElementById('helpBtn').addEventListener('click', () => {
+    const box = document.getElementById('helpBox');
+    box.hidden = !box.hidden;
+  });
+
+  document.getElementById('loginForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const email = document.getElementById('loginEmail').value.trim();
+    const pwd = document.getElementById('loginPassword').value.trim();
+    const eErr = document.getElementById('emailErr');
+    const pErr = document.getElementById('pwdErr');
+    eErr.hidden = !!email; eErr.textContent = 'Enter your username or email.';
+    pErr.hidden = !!pwd; pErr.textContent = 'Enter your password.';
+    if (!email || !pwd) return;
+    localStorage.setItem('erp_demo_user', email);
+    window.location.href = 'index.html';
+  });
+
+  // Animated background flow
+  (function () {
+    const canvas = document.querySelector('[data-sl-flow]');
+    if (!canvas || !canvas.getContext) return;
+    const ctx = canvas.getContext('2d');
+    let w = 0, h = 0, t = 0;
+    const resize = () => { w = canvas.width = canvas.offsetWidth; h = canvas.height = canvas.offsetHeight; };
+    const bundles = [
+      { rgb: '251,146,60', ax: 0.42, ay: 0.24, count: 10, spd: 0.0005 },
+      { rgb: '45,212,191', ax: 0.38, ay: 0.26, count: 8, spd: -0.0004 },
+      { rgb: '59,130,246', ax: 0.48, ay: 0.2, count: 12, spd: 0.0003 }
+    ];
+    function draw() {
+      ctx.clearRect(0, 0, w, h);
+      ctx.globalCompositeOperation = 'lighter';
+      bundles.forEach((b, bi) => {
+        for (let i = 0; i < b.count; i++) {
+          const s = (i / b.count) * 2 - 1;
+          ctx.beginPath();
+          for (let k = 0; k <= 64; k++) {
+            const a = (k / 64) * Math.PI * 2;
+            const x = w * 0.5 + Math.sin(a + t * b.spd + s * 0.35) * w * b.ax * (1 + s * 0.15);
+            const y = h * 0.5 + Math.sin(2 * a + t * b.spd * 0.6 + bi) * h * b.ay * (1 + s * 0.2);
+            k === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+          }
+          ctx.strokeStyle = `rgba(${b.rgb},0.16)`;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+      });
+      t += 16;
+      requestAnimationFrame(draw);
+    }
+    window.addEventListener('resize', resize);
+    resize();
+    canvas.classList.add('is-ready');
+    draw();
+  })();
+</script>
+</body>
+</html>

@@ -188,15 +188,7 @@
                   </div>
                 </div>
                 <h5 class="fw-bold mb-1" id="underDevTitle">Module Under Development</h5>
-                <p class="text-muted small mb-3" id="underDevMsg">This SRS v1.1 module is currently in active UI/UX &amp; backend integration.</p>
-               
-                <div class="d-flex justify-content-between small text-muted mb-1">
-                  <span>Implementation Progress</span>
-                  <strong id="underDevPctLabel">65%</strong>
-                </div>
-                <div class="progress mb-4" style="height:9px;">
-                  <div id="underDevProgressBar" class="progress-bar progress-bar-striped progress-bar-animated bg-primary" role="progressbar" style="width:65%"></div>
-                </div>
+                <p class="text-muted small mb-4" id="underDevMsg">This SRS v1.1 module is currently in active UI/UX &amp; backend integration.</p>
                 <div class="d-flex justify-content-center gap-2 flex-wrap mb-2">
                   <a href="${root}index.html" class="btn btn-outline-secondary btn-sm px-3"><i class="bi bi-grid-1x2 me-1"></i>Back to Dashboard</a>
                   <button type="button" class="btn btn-primary btn-sm px-4" data-bs-dismiss="modal">Continue Preview<i class="bi bi-arrow-right ms-1"></i></button>
@@ -209,15 +201,14 @@
       document.body.appendChild(modalWrap.firstElementChild);
     }
 
-    window.showUnderDevModal = function (title, progress) {
+    window.showUnderDevModal = function (title) {
       const modalEl = document.getElementById('erpUnderDevModal');
       if (!modalEl) return;
       const modTitle = title || 'Module Under Development';
-      const pct = Math.min(100, Math.max(0, parseInt(progress, 10) || 65));
-      document.getElementById('underDevTitle').textContent = modTitle;
-      document.getElementById('underDevMsg').textContent = `${modTitle} is currently in active UI/UX & backend integration.`;
-      document.getElementById('underDevPctLabel').textContent = `${pct}%`;
-      document.getElementById('underDevProgressBar').style.width = `${pct}%`;
+      const titleEl = document.getElementById('underDevTitle');
+      const msgEl = document.getElementById('underDevMsg');
+      if (titleEl) titleEl.textContent = modTitle;
+      if (msgEl) msgEl.textContent = `${modTitle} is currently in active UI/UX & backend integration.`;
       if (window.bootstrap && bootstrap.Modal) {
         bootstrap.Modal.getOrCreateInstance(modalEl).show();
       }
