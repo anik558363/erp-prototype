@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reports &amp; Analytics | Multi-Business ERP</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/app.css">
+</head>
+<body>
+<div class="app-wrapper">
+  <aside class="sidebar" id="erpSidebar"></aside>
+
+  <main class="main-content">
+    <header class="topbar" id="erpTopbar"></header>
+
+    <div class="content-body">
+      <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body py-2 px-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+          <div class="d-flex align-items-center gap-2 flex-wrap">
+            <select class="form-select form-select-sm w-auto" id="branchFilter" onchange="renderReports()">
+              <option value="All">All Business Branches</option>
+              <option value="Real Estate">Real Estate</option>
+              <option value="Construction">Construction</option>
+              <option value="Manpower">Manpower</option>
+              <option value="Hospitality">Hospitality</option>
+            </select>
+            <select class="form-select form-select-sm w-auto" id="periodFilter" onchange="renderReports()">
+              <option value="Q4">Q4 2026</option>
+              <option value="Annual">FY 2026 (Annual)</option>
+            </select>
+          </div>
+          <div class="d-flex gap-2">
+            <button class="btn btn-sm btn-outline-primary" onclick="exportReportsCsv()"><i class="bi bi-download me-1"></i>Export CSV</button>
+            <button class="btn btn-sm btn-primary" onclick="window.print()"><i class="bi bi-printer me-1"></i>Print Report</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-3 mb-4" id="reportKpis"></div>
+
+      <div class="card border-0 shadow-sm mb-4">
+        <div class="card-header bg-white py-3"><h6 class="mb-0 fw-bold">Annual &amp; Branch-Wise Revenue vs Expense Comparison</h6></div>
+        <div class="card-body">
+          <div class="chart-box"><canvas id="annualCompareChart"></canvas></div>
+        </div>
+      </div>
+
+      <div class="card border-0 shadow-sm">
+        <div class="card-header bg-white py-3"><h6 class="mb-0 fw-bold">Consolidated &amp; Branch-Wise P&amp;L Ledger</h6></div>
+        <div class="table-responsive">
+          <table class="table table-sm table-hover align-middle mb-0">
+            <thead class="table-light">
+              <tr><th>Entry ID</th><th>Date</th><th>Branch / Business</th><th>Account</th><th>Type</th><th>Amount</th></tr>
+            </thead>
+            <tbody id="reportTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script src="../assets/js/mock-db.js"></script>
+<script src="../assets/js/ui-shell.js"></script>
+<script>
+  let compareChart = null;
+
+  function getFilteredRows() {
+    const db = getDB();
+    const ledger = db.accountsLedger || [];
+    const branch = document.getElementById('branchFilter').value;
+    return branch === 'All' ? ledger : ledger.filter(r => r.business === branch);
+  }
+
+  function renderReports() {
+    const db = getDB();
+    const rows = getFilteredRows();
+    const splits = db.rentalSplits || [];
+    const rentalGross = splits.reduce((s, r) => s + (r.grossAmount || 0), 0);
+    const income = rows.filter(r => r.type === 'Income').reduce((s, r) => s + (r.amount || 0), 0);
+    const expense = rows.filter(r => r.type === 'Expense').reduce((s, r) => s + (r.amount || 0), 0);
+    const net = income - expense;
+
+    document.getElementById('reportKpis').innerHTML = `
+      <div class="col-md-3"><div class="kpi-card"><div class="kpi-label">Consolidated Income</div><p class="kpi-value text-success">${formatMoney(income)}</p></div></div>
+      <div class="col-md-3"><div class="kpi-card"><div class="kpi-label">Consolidated Expenses</div><p class="kpi-value text-danger">${formatMoney(expense)}</p></div></div>
+      <div class="col-md-3"><div class="kpi-card"><div class="kpi-label">Net Profit / Loss</div><p class="kpi-value text-primary">${formatMoney(net)}</p></div></div>
+      <div class="col-md-3"><div class="kpi-card"><div class="kpi-label">Rental Gross Pool</div><p class="kpi-value">${formatMoney(rentalGross)}</p></div></div>
+    `;
+
+    document.getElementById('reportTableBody').innerHTML = rows.length === 0
+      ? '<tr><td colspan="6" class="text-center text-muted py-4">No financial entries for this branch.</td></tr>'
+      : rows.map(r => `
+        <tr>
+          <td><strong>${r.id}</strong></td>
+          <td><small>${r.date}</small></td>
+          <td>${r.business}</td>
+          <td>${r.account}<br><small class="text-muted">${r.description || ''}</small></td>
+          <td><span class="badge ${r.type === 'Income' ? 'badge-approved' : 'badge-rejected'}">${r.type}</span></td>
+          <td class="fw-bold">${formatMoney(r.amount)}</td>
+        </tr>
+      `).join('');
+
+    const isAnnual = document.getElementById('periodFilter').value === 'Annual';
+    const labels = isAnnual ? ['Q1 2026', 'Q2 2026', 'Q3 2026', 'Q4 2026'] : ['Oct 2026', 'Nov 2026', 'Dec 2026'];
+    const rev = isAnnual ? [78, 92, 105, 118] : [28, 34, 41];
+    const exp = isAnnual ? [51, 58, 64, 70] : [18, 21, 24];
+
+    if (compareChart) compareChart.destroy();
+    compareChart = new Chart(document.getElementById('annualCompareChart'), {
+      type: 'bar',
+      data: {
+        labels,
+        datasets: [
+          { label: 'Revenue (BDT Lakh)', data: rev, backgroundColor: '#2563eb', borderRadius: 6 },
+          { label: 'Expense (BDT Lakh)', data: exp, backgroundColor: '#ef4444', borderRadius: 6 }
+        ]
+      },
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } }, scales: { y: { beginAtZero: true } } }
+    });
+  }
+
+  function exportReportsCsv() {
+    const rows = getFilteredRows();
+    const lines = ['ID,Date,Business,Account,Type,Amount'];
+    rows.forEach(r => lines.push(`"${r.id}","${r.date}","${r.business}","${r.account}","${r.type}",${r.amount}`));
+    const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'projukti-erp-pnl-report.csv';
+    a.click();
+  }
+
+  initErpShell({
+    pageTitle: 'Reports & Analytics',
+    activeKey: 'reports',
+    rightActionsHtml: '<span class="badge bg-light text-dark border">Module 20</span>',
+    onCurrencyChange: renderReports
+  });
+  renderReports();
+</script>
+</body>
+</html>

@@ -62,10 +62,10 @@
         label: 'Finance & Enterprise',
         items: [
           { key: 'accounting', label: 'Accounting, HR, CRM & CMS', icon: 'bi-journal-check', href: `${portal}accounting-erp.html` },
-          { key: 'reports', label: 'Reports & Analytics', icon: 'bi-bar-chart-line-fill', href: '#', underDev: 'Reports & Analytics', progress: 70 },
-          { key: 'notifications', label: 'Notification Center', icon: 'bi-bell-fill', href: '#', underDev: 'Notification Center', progress: 55 },
-          { key: 'cms', label: 'Public Website & CMS', icon: 'bi-globe2', href: '#', underDev: 'Public Website & CMS', progress: 60 },
-          { key: 'settings', label: 'System Settings', icon: 'bi-gear-fill', href: '#', underDev: 'System Settings', progress: 45 }
+          { key: 'reports', label: 'Reports & Analytics', icon: 'bi-bar-chart-line-fill', href: `${portal}reports-analytics.html` },
+          { key: 'notifications', label: 'Notification Center', icon: 'bi-bell-fill', href: `${portal}notifications.html` },
+          { key: 'cms', label: 'Public Website & CMS', icon: 'bi-globe2', href: `${portal}cms.html` },
+          { key: 'settings', label: 'System Settings', icon: 'bi-gear-fill', href: `${portal}settings.html` }
         ]
       }
     ];
@@ -197,7 +197,7 @@
                 <div class="progress mb-4" style="height:9px;">
                   <div id="underDevProgressBar" class="progress-bar progress-bar-striped progress-bar-animated bg-primary" role="progressbar" style="width:65%"></div>
                 </div>
-                <div class="d-flex justify-content-center gap-2 flex-wrap">
+                <div class="d-flex justify-content-center gap-2 flex-wrap mb-2">
                   <a href="${root}index.html" class="btn btn-outline-secondary btn-sm px-3"><i class="bi bi-grid-1x2 me-1"></i>Back to Dashboard</a>
                   <button type="button" class="btn btn-primary btn-sm px-4" data-bs-dismiss="modal">Continue Preview<i class="bi bi-arrow-right ms-1"></i></button>
                 </div>
@@ -249,7 +249,11 @@
       'portals/construction.html',
       'portals/hospitality.html',
       'portals/wallet.html',
-      'portals/accounting-erp.html'
+      'portals/accounting-erp.html',
+      'portals/reports-analytics.html',
+      'portals/notifications.html',
+      'portals/cms.html',
+      'portals/settings.html'
     ];
     const currentPath = window.location.pathname.replace(/\\/g, '/');
     const shouldAutoOpen = currentPath.endsWith('/') || autoOpenPages.some(p => currentPath.endsWith('/' + p) || currentPath === p);
