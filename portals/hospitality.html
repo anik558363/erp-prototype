@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hotel, Hostel & Rental Management | Multi-Business ERP</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/app.css">
+</head>
+<body>
+<div class="app-wrapper">
+  <aside class="sidebar" id="erpSidebar"></aside>
+
+  <main class="main-content">
+    <header class="topbar" id="erpTopbar"></header>
+
+    <div class="content-body">
+      <div class="row g-3 mb-4" id="hospKpis"></div>
+
+      <div class="row g-4 mb-4">
+        <div class="col-lg-5">
+          <div class="card border-0 shadow-sm mb-4">
+            <div class="card-header bg-white py-3"><h6 class="mb-0 fw-bold">New Guest Booking (Hotel / Apt / Hostel)</h6></div>
+            <div class="card-body">
+              <form id="bookingForm">
+                <div class="mb-2">
+                  <label class="form-label small">Select Accommodation Unit</label>
+                  <select class="form-select form-select-sm" id="accId"></select>
+                </div>
+                <div class="mb-2">
+                  <label class="form-label small">Guest Full Name</label>
+                  <input type="text" class="form-control form-control-sm" id="guestName" placeholder="e.g. Tariq Mahmood" required>
+                </div>
+                <div class="row g-2 mb-3">
+                  <div class="col-4">
+                    <label class="form-label small">Check-In</label>
+                    <input type="date" class="form-control form-control-sm" id="checkIn" value="2027-01-02" required>
+                  </div>
+                  <div class="col-4">
+                    <label class="form-label small">Check-Out</label>
+                    <input type="date" class="form-control form-control-sm" id="checkOut" value="2027-01-05" required>
+                  </div>
+                  <div class="col-4">
+                    <label class="form-label small">Nights</label>
+                    <input type="number" class="form-control form-control-sm" id="nights" min="1" value="3" required>
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-sm w-100">Confirm Guest Booking</button>
+              </form>
+              <div id="bookingAlert" class="mt-2"></div>
+            </div>
+          </div>
+
+          <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white py-3"><h6 class="mb-0 fw-bold">75% / 25% Rental Revenue Split Calculator</h6></div>
+            <div class="card-body">
+              <form id="splitForm">
+                <div class="mb-2">
+                  <label class="form-label small">Property / Unit</label>
+                  <input type="text" class="form-control form-control-sm" id="splitProp" value="Skyline Serviced Apt — Apt 3B" required>
+                </div>
+                <div class="row g-2 mb-2">
+                  <div class="col-6">
+                    <label class="form-label small">Owner Name</label>
+                    <input type="text" class="form-control form-control-sm" id="splitOwner" value="Rahim Uddin" required>
+                  </div>
+                  <div class="col-6">
+                    <label class="form-label small">Gross Revenue (BDT)</label>
+                    <input type="number" class="form-control form-control-sm" id="splitGross" min="100" value="10000" oninput="previewSplit()" required>
+                  </div>
+                </div>
+                <div class="p-2 bg-light border rounded small mb-3" id="splitPreview"></div>
+                <button type="submit" class="btn btn-success btn-sm w-100">Record 75/25 Revenue Split</button>
+              </form>
+              <div id="splitAlert" class="mt-2"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-7">
+          <div class="card border-0 shadow-sm mb-4">
+            <div class="card-header bg-white py-3"><h6 class="mb-0 fw-bold">Accommodation Inventory & Guest Bookings</h6></div>
+            <div class="table-responsive">
+              <table class="table table-sm align-middle mb-0">
+                <thead class="table-light">
+                  <tr><th>Unit</th><th>Type</th><th>Owner</th><th>Daily Rate</th><th>Status</th></tr>
+                </thead>
+                <tbody id="accBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white py-3"><h6 class="mb-0 fw-bold">Owner Rental Revenue Sharing Ledger (75% / 25%)</h6></div>
+            <div class="table-responsive">
+              <table class="table table-sm align-middle mb-0">
+                <thead class="table-light">
+                  <tr><th>Property</th><th>Gross</th><th>Owner (75%)</th><th>Platform (25%)</th><th>Status</th></tr>
+                </thead>
+                <tbody id="splitBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/mock-db.js"></script>
+<script src="../assets/js/ui-shell.js"></script>
+<script>
+  function previewSplit() {
+    const gross = parseFloat(document.getElementById('splitGross').value) || 0;
+    const owner75 = Math.round(gross * 0.75);
+    const plat25 = gross - owner75;
+    document.getElementById('splitPreview').innerHTML = `
+      <div class="d-flex justify-content-between"><span>Owner Share (75%):</span><strong class="text-success">${formatMoney(owner75)}</strong></div>
+      <div class="d-flex justify-content-between"><span>Platform Commission (25%):</span><strong class="text-primary">${formatMoney(plat25)}</strong></div>
+    `;
+  }
+
+  function renderHospitality() {
+    const db = getDB();
+    const avail = db.accommodations.filter(a => a.status === 'Available').length;
+    const totalGross = db.rentalSplits.reduce((s, r) => s + r.grossAmount, 0);
+    const platShare = db.rentalSplits.reduce((s, r) => s + r.platform25, 0);
+
+    document.getElementById('hospKpis').innerHTML = `
+      <div class="col-md-3"><div class="kpi-card"><div class="kpi-label">Total Units / Beds</div><p class="kpi-value">${db.accommodations.length}</p></div></div>
+      <div class="col-md-3"><div class="kpi-card"><div class="kpi-label">Available Now</div><p class="kpi-value text-success">${avail}</p></div></div>
+      <div class="col-md-3"><div class="kpi-card"><div class="kpi-label">Gross Rental Revenue</div><p class="kpi-value">${formatMoney(totalGross)}</p></div></div>
+      <div class="col-md-3"><div class="kpi-card"><div class="kpi-label">Platform 25% Share</div><p class="kpi-value text-primary">${formatMoney(platShare)}</p></div></div>
+    `;
+
+    document.getElementById('accId').innerHTML = db.accommodations.map(a =>
+      `<option value="${a.id}">${a.name} — ${a.roomNo} (${formatMoney(a.dailyRate)}/night)</option>`
+    ).join('');
+
+    document.getElementById('accBody').innerHTML = db.accommodations.map(a => `
+      <tr>
+        <td><strong>${a.name}</strong><br><small class="text-muted">${a.roomNo}</small></td>
+        <td>${a.type}</td>
+        <td>${a.ownerName}</td>
+        <td>${formatMoney(a.dailyRate)}</td>
+        <td><span class="badge ${a.status === 'Available' ? 'badge-approved' : 'badge-pending'}">${a.status}</span></td>
+      </tr>
+    `).join('');
+
+    document.getElementById('splitBody').innerHTML = db.rentalSplits.map(r => `
+      <tr>
+        <td><strong>${r.propertyName}</strong><br><small class="text-muted">${r.ownerName} • ${r.date}</small></td>
+        <td>${formatMoney(r.grossAmount)}</td>
+        <td class="text-success fw-semibold">${formatMoney(r.owner75)}</td>
+        <td class="text-primary fw-semibold">${formatMoney(r.platform25)}</td>
+        <td><span class="badge ${r.status === 'Settled' ? 'badge-approved' : 'badge-pending'}">${r.status}</span></td>
+      </tr>
+    `).join('');
+
+    previewSplit();
+  }
+
+  document.getElementById('bookingForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const res = createGuestBooking(
+      document.getElementById('accId').value,
+      document.getElementById('guestName').value,
+      document.getElementById('checkIn').value,
+      document.getElementById('checkOut').value,
+      document.getElementById('nights').value
+    );
+    document.getElementById('bookingAlert').innerHTML = `<div class="alert alert-${res.ok ? 'success' : 'danger'} py-1 small mb-0">${res.msg}</div>`;
+    if (res.ok) document.getElementById('guestName').value = '';
+    renderHospitality();
+  });
+
+  document.getElementById('splitForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const res = recordRentalRevenue(
+      document.getElementById('splitProp').value,
+      document.getElementById('splitOwner').value,
+      document.getElementById('splitGross').value
+    );
+    document.getElementById('splitAlert').innerHTML = `<div class="alert alert-${res.ok ? 'success' : 'danger'} py-1 small mb-0">${res.msg}</div>`;
+    renderHospitality();
+  });
+
+  initErpShell({
+    pageTitle: 'Hotel, Hostel & Rental Management',
+    activeKey: 'hospitality',
+    rightActionsHtml: '<span class="badge bg-light text-dark border">Module 10–13</span>',
+    onCurrencyChange: renderHospitality
+  });
+  renderHospitality();
+</script>
+</body>
+</html>

@@ -41,6 +41,63 @@ const defaultData = {
     { id: 'INS-5001', propertyId: 'PROP-4002', flatLabel: 'Projukti Skyline — Tower A / Floor 4 / 4B', buyerName: 'Sajib Chowdhury', installmentNo: 1, dueDate: '2026-12-15', amount: 300000, status: 'Paid' },
     { id: 'INS-5002', propertyId: 'PROP-4002', flatLabel: 'Projukti Skyline — Tower A / Floor 4 / 4B', buyerName: 'Sajib Chowdhury', installmentNo: 2, dueDate: '2027-01-15', amount: 300000, status: 'Pending' },
     { id: 'INS-5003', propertyId: 'PROP-4003', flatLabel: 'Projukti Skyline — Tower B / Floor 2 / 2A', buyerName: 'Nusrat Jahan', installmentNo: 1, dueDate: '2027-01-10', amount: 250000, status: 'Pending' }
+  ],
+  constructionProjects: [
+    { id: 'PRJ-6001', name: 'Projukti Skyline Tower A', location: 'Uttara, Dhaka', budget: 45000000, spent: 29250000, progressPct: 65, status: 'Ongoing' },
+    { id: 'PRJ-6002', name: 'Green Valley Residence', location: 'Bashundhara, Dhaka', budget: 32000000, spent: 12800000, progressPct: 40, status: 'Ongoing' }
+  ],
+  wbsTasks: [
+    { id: 'WBS-101', projectId: 'PRJ-6001', structure: 'Tower A → Floor 4', title: 'Column & Slab Casting', assignee: 'Engr. Rafiq', progressPct: 100, status: 'Completed' },
+    { id: 'WBS-102', projectId: 'PRJ-6001', structure: 'Tower A → Floor 5', title: 'Brickwork & Plastering', assignee: 'Site Team B', progressPct: 60, status: 'In Progress' },
+    { id: 'WBS-103', projectId: 'PRJ-6002', structure: 'Block C → Foundation', title: 'Piling & Pile Cap', assignee: 'Subcontractor X', progressPct: 85, status: 'In Progress' }
+  ],
+  boqMaterials: [
+    { id: 'MAT-101', projectId: 'PRJ-6001', item: 'Portland Cement (50kg)', unit: 'Bags', qty: 2000, unitCost: 540, stockQty: 140, minStock: 200 },
+    { id: 'MAT-102', projectId: 'PRJ-6001', item: '60-Grade MS Rod', unit: 'Tons', qty: 45, unitCost: 92000, stockQty: 12, minStock: 8 },
+    { id: 'MAT-103', projectId: 'PRJ-6002', item: 'Sylhet Sand', unit: 'CFT', qty: 8000, unitCost: 65, stockQty: 900, minStock: 1200 }
+  ],
+  dailySiteLogs: [
+    { id: 'LOG-701', projectId: 'PRJ-6001', date: '2026-12-31', workDone: 'Floor 5 shuttering & electrical conduit', workersPresent: 42, siteExpense: 38500, loggedBy: 'Engr. Rafiq' }
+  ],
+  accommodations: [
+    { id: 'ACC-801', name: 'Projukti Suites Uttara', type: 'Hotel', roomNo: 'Room 204', dailyRate: 4500, monthlyRate: 95000, ownerName: 'Anik Mondal', status: 'Occupied' },
+    { id: 'ACC-802', name: 'Skyline Serviced Apt', type: 'Apartment', roomNo: 'Apt 3B', dailyRate: 6000, monthlyRate: 120000, ownerName: 'Rahim Uddin', status: 'Available' },
+    { id: 'ACC-803', name: 'Metro Workers Hostel', type: 'Hostel', roomNo: 'Bed B-12', dailyRate: 600, monthlyRate: 12000, ownerName: 'Platform Owned', status: 'Available' }
+  ],
+  guestBookings: [
+    { id: 'GBK-901', accId: 'ACC-801', unitName: 'Projukti Suites Uttara — Room 204', guestName: 'Tanvir Hasan', checkIn: '2026-12-28', checkOut: '2027-01-04', totalAmount: 31500, status: 'Checked In' }
+  ],
+  rentalSplits: [
+    { id: 'RNT-401', propertyName: 'Projukti Suites Uttara — Room 204', ownerName: 'Anik Mondal', grossAmount: 40000, owner75: 30000, platform25: 10000, date: '2026-12-30', status: 'Settled' },
+    { id: 'RNT-402', propertyName: 'Skyline Serviced Apt — Apt 3B', ownerName: 'Rahim Uddin', grossAmount: 120000, owner75: 90000, platform25: 30000, date: '2026-12-25', status: 'Pending Payout' }
+  ],
+  accountsLedger: [
+    { id: 'ACC-1001', date: '2026-12-31', business: 'Real Estate', account: 'Property Sales Revenue', type: 'Income', description: 'Flat 4B Booking Deposit', amount: 500000 },
+    { id: 'ACC-1002', date: '2026-12-30', business: 'Hospitality', account: 'Platform Commission (25%)', type: 'Income', description: 'Uttara Suites Rental Split', amount: 10000 },
+    { id: 'ACC-1003', date: '2026-12-29', business: 'Construction', account: 'Operational Expenses', type: 'Expense', description: 'Tower A Cement Procurement', amount: 216000 }
+  ],
+  employees: [
+    { id: 'EMP-101', name: 'Farhana Yasmin', department: 'Finance & Accounts', designation: 'Senior Accountant', basicSalary: 65000, attendancePct: 98, status: 'Active' },
+    { id: 'EMP-102', name: 'Mahmudul Hasan', department: 'HR & Recruitment', designation: 'HR Manager', basicSalary: 58000, attendancePct: 95, status: 'Active' },
+    { id: 'EMP-103', name: 'Rafiqul Islam', department: 'Construction', designation: 'Site Engineer', basicSalary: 72000, attendancePct: 100, status: 'Active' }
+  ],
+  crmLeads: [
+    { id: 'CRM-201', name: 'Nabil Enterprise', phone: '+880 1712-345678', interest: 'Real Estate (Flat 3A)', source: 'Website', status: 'Negotiation', followUpDate: '2027-01-03' },
+    { id: 'CRM-202', name: 'Al-Noor Contracting', phone: '+971 50-4455667', interest: 'Manpower (20 Welders)', source: 'Referral', status: 'Interested', followUpDate: '2027-01-05' }
+  ],
+  inventoryItems: [
+    { id: 'INV-01', sku: 'CEM-50KG', name: 'Portland Cement', warehouse: 'Uttara Central', qty: 140, minStock: 200, unit: 'Bags' },
+    { id: 'INV-02', sku: 'ROD-60G', name: '60-Grade MS Rod', warehouse: 'Uttara Central', qty: 12, minStock: 8, unit: 'Tons' },
+    { id: 'INV-03', sku: 'PPE-HLM', name: 'Safety Helmets', warehouse: 'Bashundhara Site', qty: 35, minStock: 40, unit: 'Pcs' }
+  ],
+  auditLogs: [
+    { id: 'AUD-001', timestamp: '2026-12-31 10:00', actor: 'Super Admin', role: 'Super Administrator', module: 'Digital Wallet', action: 'Initial Capital Allocation (BDT 150,000) to INV-1001' },
+    { id: 'AUD-002', timestamp: '2026-12-30 14:20', actor: 'Recruitment Mgr', role: 'Recruitment Manager', module: 'Manpower', action: 'Reviewed request MPR-3001 (Al-Futtaim Contracting)' }
+  ],
+  cmsPages: [
+    { id: 'CMS-01', title: 'Home & Ecosystem Overview', slug: '/', section: 'Landing', status: 'Published', updatedAt: '2026-12-28' },
+    { id: 'CMS-02', title: 'Investment Opportunities', slug: '/invest', section: 'Investor Portal', status: 'Published', updatedAt: '2026-12-29' },
+    { id: 'CMS-03', title: 'Property Listings', slug: '/properties', section: 'Real Estate', status: 'Draft', updatedAt: '2026-12-31' }
   ]
 };
 
@@ -52,7 +109,12 @@ function getDB() {
   }
   const parsed = JSON.parse(raw);
   let patched = false;
-  for (const key of ['workers', 'manpowerRequests', 'properties', 'installments']) {
+  for (const key of [
+    'workers', 'manpowerRequests', 'properties', 'installments',
+    'constructionProjects', 'wbsTasks', 'boqMaterials', 'dailySiteLogs',
+    'accommodations', 'guestBookings', 'rentalSplits',
+    'accountsLedger', 'employees', 'crmLeads', 'inventoryItems', 'auditLogs', 'cmsPages'
+  ]) {
     if (!Array.isArray(parsed[key])) {
       parsed[key] = JSON.parse(JSON.stringify(defaultData[key]));
       patched = true;
@@ -181,4 +243,77 @@ function payInstallment(instId) {
   inst.status = 'Paid';
   saveDB(db);
   return { ok: true, msg: `Installment ${instId} marked as Paid.` };
+}
+
+function addSiteLog(projectId, workDone, workersPresent, siteExpense, loggedBy) {
+  const db = getDB();
+  const proj = db.constructionProjects.find(p => p.id === projectId);
+  if (!proj || !workDone) return { ok: false, msg: 'Project and work summary are required.' };
+  const exp = parseFloat(siteExpense) || 0;
+  proj.spent += exp;
+  const id = 'LOG-' + Math.floor(100 + Math.random() * 900);
+  db.dailySiteLogs.unshift({
+    id, projectId, date: new Date().toISOString().slice(0, 10),
+    workDone: workDone.trim(), workersPresent: parseInt(workersPresent, 10) || 0,
+    siteExpense: exp, loggedBy: loggedBy || 'Site Supervisor'
+  });
+  saveDB(db);
+  return { ok: true, msg: `Site log ${id} recorded.` };
+}
+
+function createGuestBooking(accId, guestName, checkIn, checkOut, nights) {
+  const db = getDB();
+  const acc = db.accommodations.find(a => a.id === accId);
+  if (!acc || !guestName) return { ok: false, msg: 'Unit and guest name are required.' };
+  const totalAmount = (parseInt(nights, 10) || 1) * acc.dailyRate;
+  const id = 'GBK-' + Math.floor(100 + Math.random() * 900);
+  acc.status = 'Occupied';
+  db.guestBookings.unshift({
+    id, accId, unitName: `${acc.name} — ${acc.roomNo}`,
+    guestName: guestName.trim(), checkIn, checkOut, totalAmount, status: 'Confirmed'
+  });
+  saveDB(db);
+  return { ok: true, msg: `Booking ${id} confirmed (BDT ${totalAmount.toLocaleString()}).` };
+}
+
+function recordRentalRevenue(propertyName, ownerName, grossAmount) {
+  const db = getDB();
+  const gross = parseFloat(grossAmount);
+  if (!propertyName || isNaN(gross) || gross <= 0) return { ok: false, msg: 'Valid property and gross amount required.' };
+  const owner75 = Math.round(gross * 0.75);
+  const platform25 = gross - owner75;
+  const id = 'RNT-' + Math.floor(100 + Math.random() * 900);
+  db.rentalSplits.unshift({
+    id, propertyName, ownerName: ownerName || 'Property Owner',
+    grossAmount: gross, owner75, platform25,
+    date: new Date().toISOString().slice(0, 10), status: 'Pending Payout'
+  });
+  saveDB(db);
+  return { ok: true, msg: `Split ${id} recorded: Owner 75% (BDT ${owner75.toLocaleString()}) / Platform 25% (BDT ${platform25.toLocaleString()}).` };
+}
+
+function addAccountEntry(business, account, type, description, amount) {
+  const db = getDB();
+  const amt = parseFloat(amount);
+  if (!account || isNaN(amt) || amt <= 0) return { ok: false, msg: 'Valid account and amount required.' };
+  const id = 'ACC-' + Math.floor(1000 + Math.random() * 9000);
+  db.accountsLedger.unshift({
+    id, date: new Date().toISOString().slice(0, 10),
+    business, account, type, description: description || account, amount: amt
+  });
+  saveDB(db);
+  return { ok: true, msg: `Ledger entry ${id} added.` };
+}
+
+function addCrmLead(name, phone, interest, source) {
+  const db = getDB();
+  if (!name || !phone) return { ok: false, msg: 'Lead name and phone are required.' };
+  const id = 'CRM-' + Math.floor(100 + Math.random() * 900);
+  db.crmLeads.unshift({
+    id, name: name.trim(), phone: phone.trim(),
+    interest: interest || 'General Inquiry', source: source || 'Website',
+    status: 'New', followUpDate: new Date().toISOString().slice(0, 10)
+  });
+  saveDB(db);
+  return { ok: true, msg: `Lead ${id} added to pipeline.` };
 }
