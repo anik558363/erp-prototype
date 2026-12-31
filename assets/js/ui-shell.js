@@ -35,6 +35,12 @@
     if (backdrop) backdrop.classList.toggle('show', open);
   };
 
+  window.erpLogout = function () {
+    localStorage.removeItem('erp_demo_user');
+    const isPortal = window.location.pathname.replace(/\\/g, '/').includes('/portals/');
+    window.location.href = (isPortal ? '../' : '') + 'login.html';
+  };
+
   window.initErpShell = function (opts = {}) {
     const isPortal = window.location.pathname.replace(/\\/g, '/').includes('/portals/');
     const root = isPortal ? '../' : '';
@@ -119,6 +125,12 @@
       const curr = window.getActiveCurrency();
       const extraActions = opts.rightActionsHtml || '';
 
+      const rawUser = (localStorage.getItem('erp_demo_user') || '').trim();
+      const roleMatch = rawUser.match(/^(.+?)\s*\(([^)]+)\)$/);
+      const userName = roleMatch ? roleMatch[1].trim() : (rawUser || 'Admin User');
+      const userRole = roleMatch ? roleMatch[2].trim() : 'Super Admin';
+      const initials = userName.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('') || 'AU';
+
       topbarEl.innerHTML = `
         <div class="d-flex align-items-center gap-2 flex-wrap">
           <button class="btn btn-sm btn-outline-secondary d-lg-none" type="button" onclick="toggleMobileSidebar()" aria-label="Toggle navigation">
@@ -150,12 +162,20 @@
             </ul>
           </div>
           ${extraActions}
-          <div class="d-none d-md-flex align-items-center gap-2 ps-2 border-start">
-            <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center" style="width:28px;height:28px;font-size:0.75rem;">AU</div>
-            <div style="line-height:1.15;">
-              <div class="fw-semibold" style="font-size:0.78rem;">Admin User</div>
-              <div class="text-muted" style="font-size:0.68rem;">Super Admin</div>
-            </div>
+          <div class="dropdown ps-2 border-start">
+            <button class="btn btn-sm btn-light border-0 d-flex align-items-center gap-2 p-1" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <div class="rounded-circle text-white d-flex align-items-center justify-content-center" style="width:28px;height:28px;font-size:0.75rem;background:var(--accent,#3c8dbc);">${initials}</div>
+              <div class="text-start d-none d-md-block" style="line-height:1.15;">
+                <div class="fw-semibold" style="font-size:0.78rem;">${userName}</div>
+                <div class="text-muted" style="font-size:0.68rem;">${userRole}</div>
+              </div>
+              <i class="bi bi-chevron-down small text-muted d-none d-md-inline"></i>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+              <li class="dropdown-header small">${userName} (${userRole})</li>
+              <li><hr class="dropdown-divider"></li>
+              <li><button class="dropdown-item small text-danger" type="button" onclick="erpLogout()"><i class="bi bi-box-arrow-right me-2"></i>Sign out</button></li>
+            </ul>
           </div>
         </div>
       `;

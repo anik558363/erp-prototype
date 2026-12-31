@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projukti ERP Ecosystem — Multi-Business Investment &amp; Operations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --navy: #0b1120;
+      --accent: #3c8dbc;
+      --accent-deep: #2b6f96;
+      --card-bg: #ffffff;
+      --border: #e2e8f0;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+    }
+    html, body {
+      overflow-x: clip;
+      scroll-behavior: smooth;
+      font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      color: var(--text-main);
+      background-color: var(--bg);
+    }
+    .navbar-erp {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand-mark {
+      width: 34px; height: 34px; border-radius: 0.5rem;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 0.85rem; color: #fff;
+      background: linear-gradient(135deg, var(--accent) 0%, #4f46e5 100%);
+    }
+    .btn-erp {
+      background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600;
+    }
+    .btn-erp:hover { background: var(--accent-deep); border-color: var(--accent-deep); color: #fff; }
+
+    .hero-section {
+      background: var(--navy);
+      color: #fff;
+      padding: 4.5rem 0 4rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .hero-pill {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      padding: 0.3rem 0.8rem; border-radius: 999px;
+      background: rgba(60, 141, 188, 0.18); border: 1px solid rgba(125, 211, 252, 0.25);
+      color: #7dd3fc; font-size: 0.74rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;
+    }
+
+    .erp-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .erp-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+      box-shadow: 0 10px 22px -12px rgba(15, 23, 42, 0.14);
+    }
+    .kpi-icon-box {
+      width: 38px; height: 38px; border-radius: 0.55rem;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 1.05rem; flex-shrink: 0;
+    }
+    .trend-pill {
+      display: inline-flex; align-items: center; gap: 0.25rem;
+      font-size: 0.72rem; font-weight: 600;
+      padding: 0.16rem 0.5rem; border-radius: 999px;
+    }
+    .trend-up { background: #dcfce7; color: #166534; }
+    .trend-neutral { background: #e0e7ff; color: #3730a3; }
+
+    .badge-approved { background: #dcfce7; color: #166534; }
+    .badge-pending { background: #fef3c7; color: #92400e; }
+    .badge-rejected { background: #fee2e2; color: #991b1b; }
+    .badge-locked { background: #e0e7ff; color: #3730a3; }
+
+    .split-ring {
+      width: 54px; height: 54px; border-radius: 999px;
+      background: conic-gradient(var(--accent) 0 75%, #f59e0b 75% 100%);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .split-ring-inner {
+      width: 40px; height: 40px; border-radius: 999px;
+      background: #ffffff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.66rem; font-weight: 700; color: var(--text-main);
+    }
+
+    .listing-media {
+      position: relative;
+      height: 132px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #0b1120 0%, #1e3a5f 60%, var(--accent) 100%);
+      border-top-left-radius: 0.75rem;
+      border-top-right-radius: 0.75rem;
+    }
+    .listing-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .listing-media::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(11, 17, 32, 0.85) 8%, rgba(11, 17, 32, 0.2) 65%, transparent 100%);
+      pointer-events: none;
+    }
+    .listing-media-fallback {
+      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+      color: rgba(255, 255, 255, 0.22);
+    }
+    .listing-media-top {
+      position: absolute; top: 0.75rem; left: 0.75rem; right: 0.75rem; z-index: 2;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .listing-media-bottom {
+      position: absolute; bottom: 0.65rem; left: 0.9rem; right: 0.9rem; z-index: 2;
+      font-size: 0.78rem; color: #f8fafc; font-weight: 600;
+    }
+
+    .nav-pills .nav-link { color: var(--text-muted); background: #fff; border: 1px solid var(--border); font-weight: 600; }
+    .nav-pills .nav-link.active { background-color: var(--accent); border-color: var(--accent); color: #fff; }
+    .step-badge {
+      width: 30px; height: 30px; border-radius: 999px;
+      background: var(--accent); color: #fff; font-weight: 700; font-size: 0.82rem;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+
+    [data-reveal] {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+    [data-reveal].is-visible { opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) {
+      .erp-card, [data-reveal] { transition: none !important; transform: none !important; opacity: 1 !important; }
+    }
+
+    footer { background: var(--navy); color: #cbd5e1; }
+    footer a { color: #94a3b8; text-decoration: none; }
+    footer a:hover { color: #fff; }
+  </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-light navbar-erp sticky-top py-2">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center gap-2 fw-bold text-dark" href="#home">
+      <span class="brand-mark">PE</span>
+      <span style="font-size:1rem;">Projukti ERP Ecosystem</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#publicNav" aria-controls="publicNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="publicNav">
+      <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-2 small fw-semibold">
+        <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#businesses">Businesses</a></li>
+        <li class="nav-item"><a class="nav-link" href="#businesses">Investments</a></li>
+        <li class="nav-item"><a class="nav-link" href="#listings">Manpower</a></li>
+        <li class="nav-item"><a class="nav-link" href="#listings">Real Estate</a></li>
+        <li class="nav-item"><a class="nav-link" href="#listings">Hospitality</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+      <div class="d-flex gap-2 align-items-center">
+        <a href="login.html" class="btn btn-sm btn-outline-secondary px-3">Sign In</a>
+        <a href="register.html" class="btn btn-sm btn-erp px-3">Register</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<section class="hero-section" id="home">
+  <div class="container">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-6">
+        <span class="hero-pill mb-3"><i class="bi bi-layers-half"></i> Multi-Business ERP Ecosystem</span>
+        <h1 class="display-5 fw-bold lh-sm mb-3">
+          Centralized Investment, Manpower, Real Estate &amp; Hospitality Platform.
+        </h1>
+        <p class="mb-4" style="color:#cbd5e1; font-size:1rem;">
+          The same enterprise architecture powering our Super Admin Dashboard — unified investor share governance, manpower recruitment, property installments, and 75/25 rental sharing.
+        </p>
+        <div class="d-flex flex-wrap gap-2 mb-4">
+          <a href="#listings" class="btn btn-erp px-4 py-2"><i class="bi bi-compass me-1"></i>Explore Listings</a>
+          <a href="register.html" class="btn btn-outline-light px-4 py-2">Create Account</a>
+          <a href="index.html" class="btn btn-link text-info text-decoration-none px-3 py-2">Super Admin Demo <i class="bi bi-arrow-right"></i></a>
+        </div>
+        <div class="d-flex flex-wrap gap-4 pt-3 border-top border-secondary border-opacity-25 small">
+          <div><strong class="text-white fs-6" id="kpiInv">3+</strong> <span class="text-secondary">Investors</span></div>
+          <div><strong class="text-white fs-6" id="kpiWrk">342</strong> <span class="text-secondary">Workers</span></div>
+          <div><strong class="text-white fs-6" id="kpiProp">18</strong> <span class="text-secondary">Properties</span></div>
+          <div><strong class="text-info fs-6">75/25</strong> <span class="text-secondary">Rental Split</span></div>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="rounded-4 overflow-hidden border border-secondary border-opacity-25 shadow-lg" style="background:#0f172a;">
+          <div class="px-3 py-2 d-flex align-items-center justify-content-between border-bottom border-secondary border-opacity-25" style="background:rgba(255,255,255,0.04);">
+            <div class="d-flex align-items-center gap-1">
+              <span class="rounded-circle bg-danger d-inline-block" style="width:9px;height:9px;"></span>
+              <span class="rounded-circle bg-warning d-inline-block" style="width:9px;height:9px;"></span>
+              <span class="rounded-circle bg-success d-inline-block" style="width:9px;height:9px;"></span>
+              <span class="ms-2 text-secondary" style="font-size:0.72rem;">projukti-erp.local/index.html</span>
+            </div>
+            <span class="badge bg-primary-subtle text-primary-emphasis" style="font-size:0.68rem;">Live Super Admin UI</span>
+          </div>
+          <a href="index.html" class="d-block" title="Open Super Admin Dashboard">
+            <img src="assets/uploads/hero-dashboard.png" alt="Projukti ERP Super Admin Dashboard" class="img-fluid w-100 d-block" style="object-fit:cover;">
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-5" id="businesses">
+  <div class="container">
+    <div class="text-center mb-4" data-reveal>
+      <h2 class="fw-bold mb-1">Our Business Ecosystem</h2>
+      <p class="text-muted small">Four integrated verticals connected to the Super Admin Dashboard and central ledger.</p>
+    </div>
+    <div class="row g-3">
+      <div class="col-md-6 col-lg-3" data-reveal>
+        <div class="erp-card p-4 h-100 d-flex flex-column justify-content-between">
+          <div>
+            <div class="d-flex justify-content-between align-items-start mb-3">
+              <h6 class="fw-bold mb-0">Investment &amp; Shares</h6>
+              <div class="kpi-icon-box bg-primary-subtle text-primary"><i class="bi bi-bank"></i></div>
+            </div>
+            <p class="text-muted small mb-2">Track capital allocation, profit distributions, and admin-verified investor share transfers.</p>
+            <div class="small fw-semibold text-primary mb-3" id="bizMetricInv">3+ Active Investors</div>
+          </div>
+          <a href="portals/investor.html" class="small fw-semibold text-decoration-none" style="color:var(--accent);">Open Investor Portal →</a>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3" data-reveal>
+        <div class="erp-card p-4 h-100 d-flex flex-column justify-content-between">
+          <div>
+            <div class="d-flex justify-content-between align-items-start mb-3">
+              <h6 class="fw-bold mb-0">Manpower Recruitment</h6>
+              <div class="kpi-icon-box bg-success-subtle text-success"><i class="bi bi-people"></i></div>
+            </div>
+            <p class="text-muted small mb-2">Verified worker profiles, registration fee tracking, and employer company recruitment requests.</p>
+            <div class="small fw-semibold text-success mb-3" id="bizMetricWrk">342+ Registered Workers</div>
+          </div>
+          <a href="portals/manpower.html" class="small fw-semibold text-decoration-none" style="color:var(--accent);">Browse Manpower →</a>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3" data-reveal>
+        <div class="erp-card p-4 h-100 d-flex flex-column justify-content-between">
+          <div>
+            <div class="d-flex justify-content-between align-items-start mb-3">
+              <h6 class="fw-bold mb-0">Real Estate &amp; EMI</h6>
+              <div class="kpi-icon-box bg-info-subtle text-info"><i class="bi bi-buildings"></i></div>
+            </div>
+            <p class="text-muted small mb-2">Property → Building → Floor → Flat inventory with transparent booking &amp; installment schedules.</p>
+            <div class="small fw-semibold text-primary mb-3" id="bizMetricProp">18+ Active Units</div>
+          </div>
+          <a href="portals/real-estate.html" class="small fw-semibold text-decoration-none" style="color:var(--accent);">Explore Properties →</a>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3" data-reveal>
+        <div class="erp-card p-4 h-100 d-flex flex-column justify-content-between">
+          <div>
+            <div class="d-flex justify-content-between align-items-start mb-3">
+              <h6 class="fw-bold mb-0">Hospitality &amp; Rentals</h6>
+              <div class="kpi-icon-box bg-warning-subtle text-warning"><i class="bi bi-cash-coin"></i></div>
+            </div>
+            <p class="text-muted small mb-2">Hotel, apartment, and hostel bookings with automated 75% owner / 25% platform revenue sharing.</p>
+            <div class="small fw-semibold text-warning-emphasis mb-3">75% / 25% Rental Split</div>
+          </div>
+          <a href="portals/hospitality.html" class="small fw-semibold text-decoration-none" style="color:var(--accent);">View Stays &amp; Rentals →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-5 bg-white border-top border-bottom" id="listings">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4" data-reveal>
+      <div>
+        <h2 class="fw-bold mb-1">Featured Public Listings</h2>
+        <p class="text-muted small mb-0">Synced directly with platform inventory (with built-in fallback data).</p>
+      </div>
+      <ul class="nav nav-pills gap-2" id="listingTabs" role="tablist">
+        <li class="nav-item"><button class="nav-link active btn-sm" data-bs-toggle="pill" data-bs-target="#tabProps" type="button">Properties</button></li>
+        <li class="nav-item"><button class="nav-link btn-sm" data-bs-toggle="pill" data-bs-target="#tabHosp" type="button">Hospitality</button></li>
+        <li class="nav-item"><button class="nav-link btn-sm" data-bs-toggle="pill" data-bs-target="#tabJobs" type="button">Manpower Jobs</button></li>
+      </ul>
+    </div>
+
+    <div class="tab-content" data-reveal>
+      <div class="tab-pane fade show active" id="tabProps">
+        <div class="row row-cols-1 row-cols-md-3 g-4" id="publicPropsGrid"></div>
+      </div>
+      <div class="tab-pane fade" id="tabHosp">
+        <div class="row row-cols-1 row-cols-md-3 g-4" id="publicHospGrid"></div>
+      </div>
+      <div class="tab-pane fade" id="tabJobs">
+        <div class="row row-cols-1 row-cols-md-3 g-4" id="publicJobsGrid"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <div class="row g-4 align-items-start" data-reveal>
+      <div class="col-lg-5">
+        <h3 class="fw-bold mb-3">How the Ecosystem Works</h3>
+        <div class="erp-card p-3 mb-3 d-flex gap-3 align-items-start">
+          <span class="step-badge flex-shrink-0">1</span>
+          <div><div class="fw-bold">Register Your Role</div><div class="small text-muted">Onboard as an Investor, Worker, Company, or Property Owner via role-based access.</div></div>
+        </div>
+        <div class="erp-card p-3 mb-3 d-flex gap-3 align-items-start">
+          <span class="step-badge flex-shrink-0">2</span>
+          <div><div class="fw-bold">Transact &amp; Track</div><div class="small text-muted">Book flats, submit manpower requests, or initiate share transfers with real-time lock protection.</div></div>
+        </div>
+        <div class="erp-card p-3 d-flex gap-3 align-items-start">
+          <span class="step-badge flex-shrink-0">3</span>
+          <div><div class="fw-bold">Automated Accounting</div><div class="small text-muted">Every approved transaction updates the central ledger, wallet balances, and audit trail.</div></div>
+        </div>
+      </div>
+
+      <div class="col-lg-7">
+        <h3 class="fw-bold mb-3">Frequently Asked Questions</h3>
+        <div class="accordion" id="faqAccordion">
+          <div class="accordion-item">
+            <h2 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">How do investor share transfers work?</button></h2>
+            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+              <div class="accordion-body small text-muted">Sellers submit a transfer request to a verified buyer. Requested shares are locked immediately and transferred atomically only after Super Admin approval.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">What is the rental revenue-sharing model?</button></h2>
+            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body small text-muted">By default, eligible rental revenue is split 75% to the Property Owner / Investor and 25% to the Platform, recorded with full payout statements.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">Can companies search and recruit verified workers?</button></h2>
+            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body small text-muted">Yes. Approved companies can filter workers by job category, experience, and availability, then submit manpower requirements for recruitment review.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-5 bg-white border-top" id="contact">
+  <div class="container" data-reveal>
+    <div class="row g-0 border rounded-4 overflow-hidden shadow-sm">
+      <div class="col-lg-5 p-4 p-lg-5 text-white d-flex flex-column justify-content-between" style="background:var(--navy);">
+        <div>
+          <span class="hero-pill mb-3">Get In Touch</span>
+          <h3 class="fw-bold mb-2">Partner with Projukti ERP</h3>
+          <p class="small text-secondary mb-4">Have questions about investment shares, property bookings, or manpower recruitment? Our team responds within 1 business day.</p>
+          <div class="d-flex align-items-center gap-2 small mb-2"><i class="bi bi-geo-alt text-info"></i><span>Dhaka, Bangladesh • UAE &amp; KSA Operations</span></div>
+          <div class="d-flex align-items-center gap-2 small mb-2"><i class="bi bi-telephone text-info"></i><span>+880 1711-000000</span></div>
+          <div class="d-flex align-items-center gap-2 small"><i class="bi bi-envelope text-info"></i><span>support@projuktisheba.com</span></div>
+        </div>
+        <div class="small text-secondary pt-4 border-top border-secondary border-opacity-25">Mon – Sat • 9:00 AM – 6:00 PM (UTC+6)</div>
+      </div>
+      <div class="col-lg-7 p-4 p-lg-5 bg-white">
+        <h4 class="fw-bold mb-1">Send an Inquiry</h4>
+        <p class="text-muted small mb-3">Select a business vertical and leave your contact details.</p>
+        <form id="contactForm">
+          <div class="row g-2 mb-2">
+            <div class="col-sm-6"><input type="text" class="form-control form-control-sm" placeholder="Your Name" required></div>
+            <div class="col-sm-6"><input type="email" class="form-control form-control-sm" placeholder="Email Address" required></div>
+          </div>
+          <div class="mb-2">
+            <select class="form-select form-select-sm">
+              <option>Investment Inquiry</option>
+              <option>Real Estate &amp; Installments</option>
+              <option>Manpower Recruitment</option>
+              <option>Hotel / Rental Partnership</option>
+            </select>
+          </div>
+          <div class="mb-3"><textarea class="form-control form-control-sm" rows="3" placeholder="How can we help?" required></textarea></div>
+          <button type="submit" class="btn btn-erp btn-sm px-4">Send Inquiry</button>
+        </form>
+        <div id="contactAlert" class="mt-2"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="py-5">
+  <div class="container">
+    <div class="row g-4 pb-4 border-bottom border-secondary border-opacity-25 small">
+      <div class="col-lg-5">
+        <div class="d-flex align-items-center gap-2 mb-2">
+          <span class="brand-mark" style="width:30px;height:30px;font-size:0.78rem;">PE</span>
+          <strong class="text-white fs-6">Projukti ERP Ecosystem</strong>
+        </div>
+        <p class="text-secondary mb-0">Centralized Multi-Business ERP &amp; Investment Platform for construction, real estate, manpower recruitment, and hospitality rentals.</p>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="fw-semibold text-white mb-2">Public Portals</div>
+        <ul class="list-unstyled d-flex flex-column gap-1 mb-0">
+          <li><a href="#businesses">Our Businesses</a></li>
+          <li><a href="#listings">Featured Listings</a></li>
+          <li><a href="#contact">Contact Support</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-4">
+        <div class="fw-semibold text-white mb-2">Platform Access</div>
+        <ul class="list-unstyled d-flex flex-column gap-1 mb-0">
+          <li><a href="login.html">Sign In</a></li>
+          <li><a href="register.html">Register Account</a></li>
+          <li><a href="index.html">Admin Dashboard</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pt-3 d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 small text-secondary">
+      <span>&copy; 2026 Projukti Sheba. All rights reserved.</span>
+      <span>Multi-Business ERP SRS v1.1 Prototype</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  const FALLBACK_DATA = {
+    investors: [{ id: 'INV-1001' }, { id: 'INV-1002' }, { id: 'INV-1003' }],
+    kpis: { totalWorkers: 342, activeProperties: 18 },
+    properties: [
+      { propertyName: 'Projukti Skyline', building: 'Tower A', floor: 'Floor 3', flatNo: '3A', bedrooms: 3, areaSqft: 1450, price: 8500000, status: 'Available' },
+      { propertyName: 'Projukti Skyline', building: 'Tower A', floor: 'Floor 4', flatNo: '4B', bedrooms: 3, areaSqft: 1320, price: 7800000, status: 'Booked' },
+      { propertyName: 'Projukti Skyline', building: 'Tower B', floor: 'Floor 2', flatNo: '2A', bedrooms: 2, areaSqft: 1100, price: 6200000, status: 'Reserved' }
+    ],
+    accommodations: [
+      { name: 'Projukti Suites Uttara', type: 'Hotel', roomNo: 'Room 204', dailyRate: 4500, status: 'Occupied' },
+      { name: 'Skyline Serviced Apt', type: 'Apartment', roomNo: 'Apt 3B', dailyRate: 6000, status: 'Available' },
+      { name: 'Metro Workers Hostel', type: 'Hostel', roomNo: 'Bed B-12', dailyRate: 600, status: 'Available' }
+    ],
+    workers: [
+      { category: 'Electrician', experienceYears: 6, expectedSalary: 45000, status: 'Verified' },
+      { category: 'Plumber', experienceYears: 4, expectedSalary: 38000, status: 'Verified' },
+      { category: 'Welder', experienceYears: 5, expectedSalary: 48000, status: 'Verified' },
+      { category: 'Mason', experienceYears: 8, expectedSalary: 42000, status: 'Pending Review' }
+    ]
+  };
+
+  function loadPublicData() {
+    try {
+      const raw = localStorage.getItem('multi_biz_erp_v2') || localStorage.getItem('multi_biz_erp_v1');
+      if (!raw) return FALLBACK_DATA;
+      const parsed = JSON.parse(raw);
+      return {
+        investors: Array.isArray(parsed.investors) && parsed.investors.length ? parsed.investors : FALLBACK_DATA.investors,
+        kpis: parsed.kpis || FALLBACK_DATA.kpis,
+        properties: Array.isArray(parsed.properties) && parsed.properties.length ? parsed.properties : FALLBACK_DATA.properties,
+        accommodations: Array.isArray(parsed.accommodations) && parsed.accommodations.length ? parsed.accommodations : FALLBACK_DATA.accommodations,
+        workers: Array.isArray(parsed.workers) && parsed.workers.length ? parsed.workers : FALLBACK_DATA.workers
+      };
+    } catch (err) {
+      return FALLBACK_DATA;
+    }
+  }
+
+  function mediaBlock(imgPath, fallbackIcon, badgeClass, statusText, subtitleText) {
+    return `
+      <div class="listing-media">
+        <div class="listing-media-fallback"><i class="bi ${fallbackIcon} display-4"></i></div>
+        <img src="${imgPath}" alt="${subtitleText}" onerror="this.style.display='none';">
+        <div class="listing-media-top">
+          <span class="badge ${badgeClass}">${statusText}</span>
+        </div>
+        <div class="listing-media-bottom">${subtitleText}</div>
+      </div>
+    `;
+  }
+
+  function renderPublicHome() {
+    const data = loadPublicData();
+    const invCount = data.investors.length + '+';
+    const wrkCount = data.kpis.totalWorkers || 342;
+    const propCount = data.properties.length || data.kpis.activeProperties || 18;
+
+    document.getElementById('kpiInv').textContent = invCount;
+    document.getElementById('kpiWrk').textContent = wrkCount;
+    document.getElementById('kpiProp').textContent = propCount;
+    document.getElementById('bizMetricInv').textContent = `${invCount} Active Investors`;
+    document.getElementById('bizMetricWrk').textContent = `${wrkCount}+ Registered Workers`;
+    document.getElementById('bizMetricProp').textContent = `${propCount}+ Active Units`;
+
+    document.getElementById('publicPropsGrid').innerHTML = data.properties.slice(0, 3).map(p => {
+      const badge = p.status === 'Available' ? 'badge-approved' : p.status === 'Sold' ? 'badge-rejected' : 'badge-pending';
+      return `
+        <div class="col">
+          <div class="erp-card h-100 d-flex flex-column justify-content-between overflow-hidden">
+            <div>
+              ${mediaBlock('assets/uploads/property-preview.jpg', 'bi-building', badge, p.status, p.propertyName)}
+              <div class="p-3">
+                <h6 class="fw-bold mb-1">${p.building} • Flat ${p.flatNo}</h6>
+                <div class="small text-muted">${p.floor} • ${p.bedrooms} Bed • ${p.areaSqft} sq.ft</div>
+              </div>
+            </div>
+            <div class="px-3 py-2 bg-light border-top d-flex justify-content-between align-items-center">
+              <span class="fw-bold" style="color:var(--accent);">BDT ${Number(p.price || 0).toLocaleString()}</span>
+              <a href="portals/real-estate.html" class="small fw-semibold text-decoration-none">Details →</a>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    document.getElementById('publicHospGrid').innerHTML = data.accommodations.slice(0, 3).map(a => `
+      <div class="col">
+        <div class="erp-card h-100 d-flex flex-column justify-content-between overflow-hidden">
+          <div>
+            ${mediaBlock('assets/uploads/hospitality-preview.jpg', 'bi-house-door', a.status === 'Available' ? 'badge-approved' : 'badge-pending', a.status, `${a.type} • 75/25 Rental`)}
+            <div class="p-3">
+              <h6 class="fw-bold mb-1">${a.name}</h6>
+              <div class="small text-muted">${a.roomNo} • Verified Stay</div>
+            </div>
+          </div>
+          <div class="px-3 py-2 bg-light border-top d-flex justify-content-between align-items-center">
+            <span class="fw-bold" style="color:var(--accent);">BDT ${Number(a.dailyRate || 0).toLocaleString()} / night</span>
+            <a href="portals/hospitality.html" class="small fw-semibold text-decoration-none">Book →</a>
+          </div>
+        </div>
+      </div>
+    `).join('');
+
+    document.getElementById('publicJobsGrid').innerHTML = data.workers.slice(0, 3).map(w => `
+      <div class="col">
+        <div class="erp-card h-100 d-flex flex-column justify-content-between overflow-hidden">
+          <div>
+            ${mediaBlock('assets/uploads/manpower-preview.jpg', 'bi-person-badge', w.status === 'Verified' ? 'badge-approved' : 'badge-pending', w.status, 'Skilled Trade Category')}
+            <div class="p-3">
+              <h6 class="fw-bold mb-1">${w.category}</h6>
+              <div class="small text-muted">Minimum Experience: ${w.experienceYears} years</div>
+            </div>
+          </div>
+          <div class="px-3 py-2 bg-light border-top d-flex justify-content-between align-items-center">
+            <span class="fw-bold" style="color:var(--accent);">BDT ${Number(w.expectedSalary || 0).toLocaleString()} / mo</span>
+            <a href="portals/manpower.html" class="small fw-semibold text-decoration-none">Recruit →</a>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  document.getElementById('contactForm').addEventListener('submit', e => {
+    e.preventDefault();
+    document.getElementById('contactAlert').innerHTML = '<div class="alert alert-success py-2 small mb-0">Thank you! Your inquiry has been recorded for our team.</div>';
+    e.target.reset();
+  });
+
+  (function initReveal() {
+    const els = document.querySelectorAll('[data-reveal]');
+    if (!('IntersectionObserver' in window)) {
+      els.forEach(el => el.classList.add('is-visible'));
+      return;
+    }
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(ent => {
+        if (ent.isIntersecting) {
+          ent.target.classList.add('is-visible');
+          io.unobserve(ent.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    els.forEach(el => io.observe(el));
+  })();
+
+  renderPublicHome();
+</script>
+</body>
+</html>

@@ -4,11 +4,17 @@
   --bg: #f4f6f9;
   --sidebar-bg: #0f172a;
   --sidebar-text: #cbd5e1;
-  --sidebar-active: #2563eb;
+  --sidebar-active: #3c8dbc;
+  --accent: #3c8dbc;
+  --accent-deep: #2b6f96;
   --card-bg: #ffffff;
   --border: #e2e8f0;
   --text-main: #1e293b;
   --text-muted: #64748b;
+}
+
+html, body, .app-wrapper {
+  overflow-x: clip;
 }
 
 body {
@@ -310,4 +316,27 @@ body {
   border: 1px solid var(--border);
   border-radius: 0.5rem;
   padding: 0.4rem 0.75rem;
+}
+
+.card, .kpi-card {
+  min-width: 0;
+  border-radius: 0.75rem;
+}
+
+.btn-primary,
+.nav-pills .nav-link.active {
+  background-color: var(--accent);
+  border-color: var(--accent);
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  background-color: var(--accent-deep);
+  border-color: var(--accent-deep);
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(60, 141, 188, 0.16);
 }
