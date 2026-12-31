@@ -32,6 +32,11 @@
       background: rgba(11, 17, 32, 0.92);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--line);
+      transition: background-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .navbar-erp.is-scrolled {
+      background: rgba(7, 11, 20, 0.98);
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.65);
     }
     .brand-mark {
       width: 34px; height: 34px; border-radius: 0.55rem;
@@ -50,6 +55,22 @@
     }
     .btn-erp:hover::after { transform: translateX(120%); }
     .btn-erp:hover { background: var(--accent-deep); border-color: var(--accent-deep); color: #fff; }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .hero-cta-row .btn {
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    @media (max-width: 575.98px) {
+      .hero-cta-row {
+        flex-wrap: wrap;
+      }
+    }
 
     .section-grid {
       position: relative;
@@ -264,14 +285,31 @@
       box-shadow: 0 0 0 3px rgba(60, 141, 188, 0.2) !important;
     }
 
+    .hero-enter {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: hero-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--enter-delay, 0ms) forwards;
+    }
+    @keyframes hero-in {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .tab-pane.show {
+      animation: tab-fade-up 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes tab-fade-up {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
     [data-reveal] {
       opacity: 0;
-      transform: translateY(16px);
-      transition: opacity 0.45s ease var(--reveal-delay, 0ms), transform 0.45s ease var(--reveal-delay, 0ms);
+      transform: translateY(20px);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
     }
     [data-reveal].is-visible { opacity: 1; transform: translateY(0); }
     @media (prefers-reduced-motion: reduce) {
-      .hero-section::after, .hero-stage, .biz-card, .listing-card, .listing-media img, .btn-erp::after, [data-reveal] {
+      .hero-section::after, .hero-stage, .hero-enter, .tab-pane.show, .biz-card, .listing-card, .listing-media img, .btn-erp::after, [data-reveal] {
         animation: none !important; transition: none !important; transform: none !important; opacity: 1 !important;
       }
       .hero-mesh { display: none; }
@@ -316,19 +354,19 @@
   <div class="container">
     <div class="row align-items-center g-5">
       <div class="col-lg-6">
-        <span class="hero-pill mb-3"><i class="bi bi-layers-half"></i> Multi-Business Enterprise Ecosystem</span>
-        <h1 class="display-5 fw-bold lh-sm mb-3 text-white">
+        <span class="hero-pill mb-3 hero-enter" style="--enter-delay:40ms;"><i class="bi bi-layers-half"></i> Multi-Business Enterprise Ecosystem</span>
+        <h1 class="display-5 fw-bold lh-sm mb-3 text-white hero-enter" style="--enter-delay:120ms;">
           Run, Invest &amp; Scale Your Entire Enterprise From One Platform.
         </h1>
-        <p class="mb-4" style="color:#94a3b8; font-size:1.02rem;">
+        <p class="mb-4 hero-enter" style="color:#94a3b8; font-size:1.02rem; --enter-delay:200ms;">
           The unified SaaS ERP for Investor share transfers, Manpower recruitment, Real Estate installments, and Hospitality 75/25 automated rental revenue sharing.
         </p>
-        <div class="d-flex flex-wrap gap-2 mb-4">
-          <a href="#listings" class="btn btn-erp px-4 py-2"><i class="bi bi-compass me-1"></i>Explore Live Listings</a>
-          <a href="register.html" class="btn btn-outline-light px-4 py-2">Create Account</a>
-          <a href="index.html" class="btn btn-outline-info px-3 py-2">Admin Dashboard Preview <i class="bi bi-arrow-right"></i></a>
+        <div class="hero-cta-row mb-4 hero-enter" style="--enter-delay:280ms;">
+          <a href="#listings" class="btn btn-erp px-3 py-2"><i class="bi bi-compass me-1"></i>Explore Live Listings</a>
+          <a href="register.html" class="btn btn-outline-light px-3 py-2">Create Account</a>
+          <a href="index.html" class="btn btn-outline-info px-3 py-2">Admin Preview <i class="bi bi-arrow-right"></i></a>
         </div>
-        <div class="d-flex flex-wrap gap-4 pt-3 border-top border-secondary border-opacity-25 small">
+        <div class="d-flex flex-wrap gap-4 pt-3 border-top border-secondary border-opacity-25 small hero-enter" style="--enter-delay:360ms;">
           <div><strong class="text-white fs-6" id="kpiInv">3+</strong> <span class="text-muted">Investors</span></div>
           <div><strong class="text-white fs-6" id="kpiWrk">342</strong> <span class="text-muted">Workers</span></div>
           <div><strong class="text-white fs-6" id="kpiProp">18</strong> <span class="text-muted">Properties</span></div>
@@ -336,7 +374,7 @@
         </div>
       </div>
 
-      <div class="col-lg-6">
+      <div class="col-lg-6 hero-enter" style="--enter-delay:220ms;">
         <div class="hero-stage">
           <div class="hero-stage-bar">
             <div class="d-flex align-items-center gap-1">
@@ -572,6 +610,39 @@
   </div>
 </footer>
 
+<div class="modal fade" id="homeUnderDevModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content border-0 shadow-lg overflow-hidden" style="border-radius:1rem;">
+      <div class="px-4 py-3 d-flex align-items-center justify-content-between" style="background:linear-gradient(135deg,#0b1120 0%,#1e3a8a 55%,#2563eb 100%);">
+        <span class="badge rounded-pill text-white border border-white border-opacity-25 px-3 py-2" style="background:rgba(255,255,255,0.16);font-size:0.74rem;">
+          <i class="bi bi-cone-striped me-1"></i> Under Development
+        </span>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body p-4 text-center bg-white text-dark">
+        <div class="bg-light border rounded-3 p-3 mb-3 d-flex align-items-center justify-content-center" style="min-height:160px;">
+          <img src="assets/uploads/under-development.jpeg" alt="Under Development" class="img-fluid rounded-3" style="max-height:200px;object-fit:contain;"
+            onerror="this.classList.add('d-none'); document.getElementById('homeUdFallback').classList.remove('d-none');">
+          <div id="homeUdFallback" class="d-none rounded-circle bg-warning-subtle text-warning-emphasis d-inline-flex align-items-center justify-content-center" style="width:72px;height:72px;font-size:2rem;">
+            <i class="bi bi-cone-striped"></i>
+          </div>
+        </div>
+        <h5 class="fw-bold mb-1">Public Website &amp; Ecosystem Preview</h5>
+        <p class="text-muted small mb-3">This SRS v1.1 public portal is currently in active UI/UX &amp; backend integration.</p>
+        <div class="d-flex justify-content-center align-items-center gap-2 small text-muted bg-light border rounded py-2 px-3 mb-4">
+          <span><i class="bi bi-eye me-1 text-primary"></i>Preview Mode</span>
+          <span>•</span>
+          <span><i class="bi bi-layers me-1 text-primary"></i>UI/UX Prototype</span>
+        </div>
+        <div class="d-flex justify-content-center gap-2 flex-wrap">
+          <a href="index.html" class="btn btn-outline-secondary btn-sm px-3"><i class="bi bi-grid-1x2 me-1"></i>Open Admin Demo</a>
+          <button type="button" class="btn btn-erp btn-sm px-4" data-bs-dismiss="modal">Continue Preview <i class="bi bi-arrow-right ms-1"></i></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script>
   const FALLBACK_DATA = {
@@ -757,51 +828,107 @@
     card.style.setProperty('--my', `${e.clientY - rect.top}px`);
   });
 
+  (function initNavScroll() {
+    const nav = document.querySelector('.navbar-erp');
+    if (!nav) return;
+    const onScroll = () => nav.classList.toggle('is-scrolled', window.scrollY > 18);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  })();
+
   (function initHeroMesh() {
     const canvas = document.getElementById('heroMeshCanvas');
     if (!canvas || !canvas.getContext) return;
     const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduced) return;
     const ctx = canvas.getContext('2d');
-    let w = 0, h = 0, t = 0;
+    let w = 0, h = 0, timeSec = 0, lastTs = performance.now();
+    let px = 0, py = 0;
+
+    const nodes = Array.from({ length: 18 }, (_, i) => ({
+      x: (i * 0.173) % 1,
+      y: (i * 0.297) % 1,
+      vx: ((i % 2 === 0 ? 1 : -1) * (0.012 + (i % 5) * 0.004)),
+      vy: ((i % 3 === 0 ? 1 : -1) * (0.009 + (i % 4) * 0.003))
+    }));
+
     const resize = () => {
       w = canvas.width = canvas.offsetWidth;
       h = canvas.height = canvas.offsetHeight;
     };
+
+    const hero = canvas.parentElement;
+    if (hero) {
+      hero.addEventListener('pointermove', e => {
+        const r = hero.getBoundingClientRect();
+        px = ((e.clientX - r.left) / (r.width || 1) - 0.5) * 18;
+        py = ((e.clientY - r.top) / (r.height || 1) - 0.5) * 12;
+      });
+    }
+
     const waves = [
-      { color: 'rgba(60, 141, 188, 0.16)', amp: 34, freq: 0.0045, spd: 0.014, yOff: 0.35 },
-      { color: 'rgba(125, 211, 252, 0.11)', amp: 26, freq: 0.006, spd: -0.011, yOff: 0.58 },
-      { color: 'rgba(60, 141, 188, 0.12)', amp: 42, freq: 0.0035, spd: 0.009, yOff: 0.78 }
+      { color: 'rgba(60, 141, 188, 0.16)', amp: 32, freq: 0.0045, spd: 0.75, yOff: 0.34 },
+      { color: 'rgba(125, 211, 252, 0.11)', amp: 24, freq: 0.006, spd: -0.6, yOff: 0.56 },
+      { color: 'rgba(60, 141, 188, 0.12)', amp: 38, freq: 0.0035, spd: 0.5, yOff: 0.76 }
     ];
-    function draw() {
+
+    function draw(now) {
+      const dt = Math.min(0.05, (now - lastTs) / 1000);
+      lastTs = now;
+      timeSec += dt;
       ctx.clearRect(0, 0, w, h);
+
       waves.forEach((wv, idx) => {
         ctx.beginPath();
-        for (let x = 0; x <= w; x += 18) {
-          const y = h * wv.yOff + Math.sin(x * wv.freq + t * wv.spd + idx) * wv.amp;
-          x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+        for (let x = 0; x <= w; x += 20) {
+          const y = h * wv.yOff + py + Math.sin(x * wv.freq + timeSec * wv.spd + idx) * wv.amp;
+          x === 0 ? ctx.moveTo(x + px * 0.4, y) : ctx.lineTo(x + px * 0.4, y);
         }
         ctx.strokeStyle = wv.color;
         ctx.lineWidth = 1.25;
         ctx.stroke();
-
-        for (let x = 40; x < w; x += 160) {
-          const y = h * wv.yOff + Math.sin(x * wv.freq + t * wv.spd + idx) * wv.amp;
-          ctx.beginPath();
-          ctx.arc(x, y, 2.2, 0, Math.PI * 2);
-          ctx.fillStyle = 'rgba(125, 211, 252, 0.25)';
-          ctx.fill();
-        }
       });
-      t += 1;
+
+      for (let i = 0; i < nodes.length; i++) {
+        const n = nodes[i];
+        n.x = (n.x + n.vx * dt + 1) % 1;
+        n.y = (n.y + n.vy * dt + 1) % 1;
+        const nx = n.x * w + px * 0.5;
+        const ny = n.y * h + py * 0.5;
+
+        for (let j = i + 1; j < nodes.length; j++) {
+          const m = nodes[j];
+          const mx = m.x * w + px * 0.5;
+          const my = m.y * h + py * 0.5;
+          const dist = Math.hypot(nx - mx, ny - my);
+          if (dist < 170) {
+            ctx.beginPath();
+            ctx.moveTo(nx, ny);
+            ctx.lineTo(mx, my);
+            ctx.strokeStyle = `rgba(125, 211, 252, ${0.12 * (1 - dist / 170)})`;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+        }
+
+        ctx.beginPath();
+        ctx.arc(nx, ny, 2.1, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(125, 211, 252, 0.28)';
+        ctx.fill();
+      }
+
       requestAnimationFrame(draw);
     }
     window.addEventListener('resize', resize);
     resize();
-    draw();
+    requestAnimationFrame(draw);
   })();
 
   renderPublicHome();
+
+  if (window.bootstrap && bootstrap.Modal) {
+    bootstrap.Modal.getOrCreateInstance(document.getElementById('homeUnderDevModal')).show();
+  }
 </script>
 </body>
 </html>
