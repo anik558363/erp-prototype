@@ -46,6 +46,14 @@
     const root = isPortal ? '../' : '';
     const portal = isPortal ? '' : 'portals/';
 
+    if (!document.querySelector('link[rel="icon"]')) {
+      const fav = document.createElement('link');
+      fav.rel = 'icon';
+      fav.type = 'image/png';
+      fav.href = `${root}assets/uploads/favicon.png`;
+      document.head.appendChild(fav);
+    }
+
     const navGroups = [
       {
         label: 'Core & Investment',
@@ -81,9 +89,9 @@
     if (sidebarEl) {
       sidebarEl.innerHTML = `
         <div class="sidebar-brand">
-          <div class="brand-badge"><i class="bi bi-layers-half"></i></div>
+          <div class="brand-badge" style="background:#fff;padding:2px;overflow:hidden;"><img src="${root}assets/uploads/logo.png" alt="Al Shaab Trading &amp; Contracting" style="width:100%;height:100%;object-fit:contain;"></div>
           <div>
-            <div class="brand-title">Projukti ERP Ecosystem</div>
+            <div class="brand-title">Al Shaab Trading & Contracting</div>
             <div class="brand-sub">Multi-Business Management</div>
           </div>
         </div>
