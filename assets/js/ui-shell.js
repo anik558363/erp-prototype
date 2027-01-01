@@ -111,8 +111,9 @@
             <div class="support-icon"><i class="bi bi-headset"></i></div>
             <div>
               <div class="fw-semibold text-white small">Need Help?</div>
-              <div class="text-secondary" style="font-size:0.74rem;">Contact Support</div>
-              <div class="text-light" style="font-size:0.76rem;">+880 1711-000000</div>
+              <div class="text-secondary" style="font-size:0.74rem;">Qatar (+974) Support</div>
+              <div class="text-light" style="font-size:0.76rem;">+974 3010 9954</div>
+              <div class="text-secondary" style="font-size:0.7rem;">info@alshaabtrading.com</div>
             </div>
           </div>
         </div>
@@ -145,7 +146,7 @@
           <button class="btn btn-sm btn-outline-secondary d-lg-none" type="button" onclick="toggleMobileSidebar()" aria-label="Toggle navigation">
             <i class="bi bi-list"></i>
           </button>
-          <h5 class="mb-0 fw-bold">${opts.pageTitle || 'Projukti ERP'}</h5>
+          <h5 class="mb-0 fw-bold">${opts.pageTitle || 'Al Shaab Trading & Contracting'}</h5>
           <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle">Under Development — UI/UX Prototype</span>
         </div>
         <div class="d-flex align-items-center gap-2 flex-wrap">
