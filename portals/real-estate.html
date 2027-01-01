@@ -33,8 +33,35 @@
           <div class="row g-3" id="propertyGrid"></div>
         </div>
       </div>
+
+      <div class="card border-0 shadow-sm">
+        <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+          <div>
+            <h6 class="mb-0 fw-bold">Al Shaab Floor Plans, Resorts &amp; Construction Projects</h6>
+            <small class="text-muted">Click any floor plan or project poster to inspect full-size details</small>
+          </div>
+          <span class="badge badge-approved">7 Blueprints &amp; Projects</span>
+        </div>
+        <div class="card-body">
+          <div class="row g-3" id="realEstateShowcaseGrid"></div>
+        </div>
+      </div>
     </div>
   </main>
+</div>
+
+<div class="modal fade" id="planPreviewModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h6 class="modal-title fw-bold" id="planModalTitle">Floor Plan Preview</h6>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body text-center bg-light">
+        <img id="planModalImg" src="" alt="Floor Plan" class="img-fluid rounded shadow-sm" style="max-height:75vh;object-fit:contain;">
+      </div>
+    </div>
+  </div>
 </div>
 
 <div class="modal fade" id="installmentModal" tabindex="-1" aria-hidden="true">
@@ -171,7 +198,50 @@
     if (res.ok) renderModalContent();
   }
 
+  const REAL_ESTATE_SHOWCASE = [
+    { title: '3-Bedroom Luxury Apartment Plan', badge: 'Unit-1 & Unit-2', desc: '3 Bedrooms (14×11 / 13×11), Drawing & Dining, Kitchen, 20×4\' Lift.', img: '../assets/uploads/real-estate/apartment-3bed-floorplan.jpg' },
+    { title: 'Serviced Suites Floor Plan', badge: 'Typical Floor', desc: 'Private suites with Balcony, Reception Lounge & 8\'×4\' Lift.', img: '../assets/uploads/real-estate/suites-floorplan.jpg' },
+    { title: 'Shared Hostel Floor Plan', badge: 'Rooms R-1 to R-7', desc: 'Dedicated study/reading tables, 8\'×4\' Lift & balconies.', img: '../assets/uploads/real-estate/hostel-floorplan.jpg' },
+    { title: 'Al Shaab Hotel & Resorts Project', badge: 'Share Investment', desc: 'Modern family & tourist resort suites. Contact: +974 3010 9954.', img: '../assets/uploads/real-estate/hotel-resorts-project.jpg' },
+    { title: 'Construction & Contracting Hub (AR)', badge: 'Qatar (+974)', desc: 'Residential & commercial building engineering & supervision.', img: '../assets/uploads/real-estate/construction-hub-ar.jpg' },
+    { title: 'Villa & Tower Contracting Services', badge: 'Turnkey Build', desc: 'Villas, residential complexes & commercial towers.', img: '../assets/uploads/real-estate/contracting-services-ar.jpg' },
+    { title: 'Construction & Contracting Hub (BN)', badge: 'Residential & Commercial', desc: 'Trusted architectural design & turnkey construction in Qatar.', img: '../assets/uploads/real-estate/construction-hub-bn.jpg' }
+  ];
+
+  const planPreviewModal = new bootstrap.Modal(document.getElementById('planPreviewModal'));
+
+  function openPlanPreview(idx) {
+    const item = REAL_ESTATE_SHOWCASE[idx];
+    if (!item) return;
+    document.getElementById('planModalTitle').textContent = `${item.title} (${item.badge})`;
+    document.getElementById('planModalImg').src = item.img;
+    planPreviewModal.show();
+  }
+
+  function renderShowcase() {
+    document.getElementById('realEstateShowcaseGrid').innerHTML = REAL_ESTATE_SHOWCASE.map((item, idx) => `
+      <div class="col-md-6 col-xl-3">
+        <div class="card h-100 border shadow-sm overflow-hidden">
+          <div style="height:190px;padding:0.5rem;background:#0b1120;display:flex;align-items:center;justify-content:center;cursor:pointer;" onclick="openPlanPreview(${idx})">
+            <img src="${item.img}" alt="${item.title}" style="max-width:100%;max-height:100%;object-fit:contain;border-radius:0.35rem;">
+          </div>
+          <div class="card-body p-3 d-flex flex-column justify-content-between">
+            <div>
+              <div class="d-flex justify-content-between align-items-start gap-1 mb-1">
+                <h6 class="fw-bold mb-0 small">${item.title}</h6>
+                <span class="badge badge-approved" style="font-size:0.65rem;">${item.badge}</span>
+              </div>
+              <p class="small text-muted mb-2" style="font-size:0.78rem;">${item.desc}</p>
+            </div>
+            <button type="button" class="btn btn-sm btn-outline-primary w-100" onclick="openPlanPreview(${idx})">View Full Plan</button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
   renderProperties();
+  renderShowcase();
 </script>
 </body>
 </html>

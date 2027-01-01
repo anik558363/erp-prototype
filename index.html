@@ -298,6 +298,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: top;
       display: block;
       transition: transform 0.35s ease;
     }
@@ -312,6 +313,30 @@
       inset: 0;
       background: linear-gradient(to top, rgba(11, 17, 32, 0.92) 8%, rgba(11, 17, 32, 0.25) 60%, transparent 100%);
       pointer-events: none;
+    }
+
+    .listing-media-poster {
+      position: relative;
+      height: 250px;
+      padding: 0.6rem;
+      background: linear-gradient(180deg, #0b1120 0%, #132238 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .listing-media-poster img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 0.5rem;
+      transition: transform 0.35s ease;
+    }
+    .listing-card:hover .listing-media-poster img {
+      transform: scale(1.03);
     }
 
     .listing-media-fallback {
@@ -923,11 +948,12 @@
       investors: [{ id: 'INV-1001' }, { id: 'INV-1002' }, { id: 'INV-1003' }],
       kpis: { totalWorkers: 342, activeProperties: 18 },
       properties: [
-        { propertyName: 'Projukti Skyline', building: 'Tower A', floor: 'Floor 3', flatNo: '3A', bedrooms: 3, areaSqft: 1450, price: 8500000, status: 'Available' },
-        { propertyName: 'Projukti Skyline', building: 'Tower A', floor: 'Floor 4', flatNo: '4B', bedrooms: 3, areaSqft: 1320, price: 7800000, status: 'Booked' },
-        { propertyName: 'Projukti Skyline', building: 'Tower B', floor: 'Floor 2', flatNo: '2A', bedrooms: 2, areaSqft: 1100, price: 6200000, status: 'Reserved' },
-        { propertyName: 'Green Valley Residence', building: 'Block C', floor: 'Floor 5', flatNo: '5C', bedrooms: 4, areaSqft: 1850, price: 11200000, status: 'Available' },
-        { propertyName: 'Metro Lakeview', building: 'North Wing', floor: 'Floor 6', flatNo: '6A', bedrooms: 3, areaSqft: 1520, price: 9100000, status: 'Sold' }
+        { propertyName: '3-Bedroom Luxury Apartment', building: 'Unit-1 / Unit-2', floor: 'Typical Floor', flatNo: '3 Bed', bedrooms: 3, areaSqft: 1450, price: 8500000, img: 'assets/uploads/real-estate/apartment-3bed-floorplan.jpg', note: 'Drawing, Dining, Kitchen & Lift', status: 'Available' },
+        { propertyName: 'Serviced Suites Floor Plan', building: 'Hotel / Suites', floor: '2nd–5th Floor', flatNo: 'Suites', bedrooms: 1, areaSqft: 680, price: 4200000, img: 'assets/uploads/real-estate/suites-floorplan.jpg', note: 'Reception, 8\'×4\' Lift & Balcony', status: 'Available' },
+        { propertyName: 'Shared Hostel Floor Plan', building: 'Rooms R-1 to R-7', floor: '2nd–5th Floor', flatNo: 'Hostel', bedrooms: 7, areaSqft: 2400, price: 6200000, img: 'assets/uploads/real-estate/hostel-floorplan.jpg', note: 'Reading Tables, Lift & Balconies', status: 'Available' },
+        { propertyName: 'Al Shaab Hotel & Resorts', building: 'Resort Tower', floor: 'Tourist & Family', flatNo: 'Shares', bedrooms: 2, areaSqft: 950, price: 5500000, img: 'assets/uploads/real-estate/hotel-resorts-project.jpg', note: 'Share Investment Open • +974 3010 9954', status: 'Available' },
+        { propertyName: 'Construction & Contracting Hub', building: 'Residential & Commercial', floor: 'Turnkey Build', flatNo: 'Qatar', bedrooms: 4, areaSqft: 3200, price: 14500000, img: 'assets/uploads/real-estate/construction-hub-ar.jpg', note: 'Engineering & Quality Supervision', status: 'Active' },
+        { propertyName: 'Villa & Tower Contracting', building: 'Al Shaab Contracting', floor: 'Custom Design', flatNo: 'Villas', bedrooms: 5, areaSqft: 4200, price: 18500000, img: 'assets/uploads/real-estate/contracting-services-ar.jpg', note: 'Residential Complexes & Towers', status: 'Active' }
       ],
       accommodations: [
         { name: 'Projukti Suites Uttara', type: 'Hotel', roomNo: 'Room 204', dailyRate: 4500, status: 'Occupied' },
@@ -937,12 +963,12 @@
         { name: 'Gulshan Lake Residency', type: 'Apartment', roomNo: 'Apt 7A', dailyRate: 8500, status: 'Available' }
       ],
       workers: [
-        { category: 'Electrician', experienceYears: 6, expectedSalary: 45000, status: 'Verified' },
-        { category: 'Plumber', experienceYears: 4, expectedSalary: 38000, status: 'Verified' },
-        { category: 'Welder', experienceYears: 5, expectedSalary: 48000, status: 'Verified' },
-        { category: 'Mason', experienceYears: 8, expectedSalary: 42000, status: 'Pending Review' },
-        { category: 'HVAC Technician', experienceYears: 5, expectedSalary: 52000, status: 'Verified' },
-        { category: 'Heavy Driver', experienceYears: 7, expectedSalary: 40000, status: 'Verified' }
+        { category: 'Qatar House Driver', experienceYears: 3, expectedSalaryText: '1,500–1,800 QAR / mo', expectedSalary: 45000, img: 'assets/uploads/manpower/qatar-house-driver.jpg', note: 'GCC License • Domestic Visa Open', status: 'Visa Open' },
+        { category: 'Housemaid / Domestic Helper', experienceYears: 2, expectedSalaryText: 'Competitive QAR / mo', expectedSalary: 38000, img: 'assets/uploads/manpower/housemaid-services.jpg', note: 'Trained Family Domestic Staff', status: 'Visa Open' },
+        { category: 'Private Gardener', experienceYears: 3, expectedSalaryText: 'Competitive QAR / mo', expectedSalary: 40000, img: 'assets/uploads/manpower/private-gardener.jpg', note: 'Landscaping & Irrigation', status: 'Visa Open' },
+        { category: 'Private Chef / Cook', experienceYears: 4, expectedSalaryText: 'Competitive QAR / mo', expectedSalary: 48000, img: 'assets/uploads/manpower/private-chef.jpg', note: 'Trained Family Culinary Staff', status: 'Available' },
+        { category: 'Cleaning & Housekeeping', experienceYears: 2, expectedSalaryText: 'Competitive QAR / mo', expectedSalary: 36000, img: 'assets/uploads/manpower/cleaning-services.jpg', note: 'Villas, Offices & Homes', status: 'Available' },
+        { category: 'Professional Chauffeur', experienceYears: 3, expectedSalaryText: '1,500–1,800 QAR / mo', expectedSalary: 45000, img: 'assets/uploads/manpower/chauffeur-driver.jpg', note: 'VIP Family & Executive Driving', status: 'Visa Open' }
       ]
     };
 
@@ -1008,16 +1034,22 @@
       document.getElementById('bizMetricWrk').textContent = `${wrkNum}+ Registered Workers`;
       document.getElementById('bizMetricProp').textContent = `${propNum}+ Active Units`;
 
-      document.getElementById('publicPropsGrid').innerHTML = data.properties.slice(0, 3).map(p => {
-        const badge = p.status === 'Available' ? 'badge-approved' : p.status === 'Sold' ? 'badge-rejected' : 'badge-pending';
+      document.getElementById('publicPropsGrid').innerHTML = FALLBACK_DATA.properties.slice(0, 6).map(p => {
+        const badge = p.status === 'Sold' ? 'badge-rejected' : 'badge-approved';
         return `
         <div class="col">
           <div class="listing-card h-100 d-flex flex-column justify-content-between">
             <div>
-              ${mediaBlock('assets/uploads/property-preview.jpg', 'bi-building', badge, p.status, p.propertyName)}
+              <a href="portals/real-estate.html" class="listing-media-poster text-decoration-none" title="View Floor Plan &amp; Installments">
+                <img src="${p.img}" alt="${p.propertyName}">
+              </a>
               <div class="p-3">
-                <h6 class="fw-bold text-white mb-1">${p.building} • Flat ${p.flatNo}</h6>
-                <div class="small text-muted">${p.floor} • ${p.bedrooms} Bed • ${p.areaSqft} sq.ft</div>
+                <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
+                  <h6 class="fw-bold text-white mb-0">${p.propertyName}</h6>
+                  <span class="badge ${badge} flex-shrink-0" style="font-size:0.7rem;">${p.status}</span>
+                </div>
+                <div class="small text-info mb-1">${p.note}</div>
+                <div class="small text-muted">${p.building} • ${p.floor} • ${p.areaSqft} sq.ft</div>
               </div>
             </div>
             <div class="px-3 py-2 listing-foot d-flex justify-content-between align-items-center">
@@ -1047,18 +1079,24 @@
       </div>
     `).join('');
 
-      document.getElementById('publicJobsGrid').innerHTML = data.workers.slice(0, 3).map(w => `
+      document.getElementById('publicJobsGrid').innerHTML = FALLBACK_DATA.workers.slice(0, 6).map(w => `
       <div class="col">
         <div class="listing-card h-100 d-flex flex-column justify-content-between">
           <div>
-            ${mediaBlock('assets/uploads/manpower-preview.jpg', 'bi-person-badge', w.status === 'Verified' ? 'badge-approved' : 'badge-pending', w.status, 'Skilled Trade Category')}
+            <a href="portals/manpower.html" class="listing-media-poster text-decoration-none" title="Open Manpower Portal">
+              <img src="${w.img}" alt="${w.category}">
+            </a>
             <div class="p-3">
-              <h6 class="fw-bold text-white mb-1">${w.category}</h6>
-              <div class="small text-muted">Minimum Experience: ${w.experienceYears} years</div>
+              <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
+                <h6 class="fw-bold text-white mb-0">${w.category}</h6>
+                <span class="badge badge-approved flex-shrink-0" style="font-size:0.7rem;">${w.status}</span>
+              </div>
+              <div class="small text-info mb-1">${w.note}</div>
+              <div class="small text-muted">Min Exp: ${w.experienceYears} years • Qatar (+974)</div>
             </div>
           </div>
           <div class="px-3 py-2 listing-foot d-flex justify-content-between align-items-center">
-            <span class="fw-bold text-info">BDT ${Number(w.expectedSalary || 0).toLocaleString()} / mo</span>
+            <span class="fw-bold text-info">${w.expectedSalaryText}</span>
             <a href="portals/manpower.html" class="small fw-semibold text-decoration-none text-info">Request Hire →</a>
           </div>
         </div>

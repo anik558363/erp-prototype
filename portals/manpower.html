@@ -31,6 +31,11 @@
                 <div class="mb-3">
                   <label class="form-label">Job Category</label>
                   <select class="form-select" id="reqCategory">
+                    <option value="House Driver">House Driver (Qatar Domestic)</option>
+                    <option value="Housemaid">Housemaid / Domestic Helper</option>
+                    <option value="Private Gardener">Private Gardener / Landscaping</option>
+                    <option value="Private Chef">Private Chef / Cook</option>
+                    <option value="Cleaning Specialist">Cleaning &amp; Housekeeping</option>
                     <option value="Electrician">Electrician</option>
                     <option value="Plumber">Plumber</option>
                     <option value="Mason">Mason</option>
@@ -45,7 +50,7 @@
                   </div>
                   <div class="col-6">
                     <label class="form-label">Preferred Country</label>
-                    <input type="text" class="form-control" id="reqCountry" value="UAE" required>
+                    <input type="text" class="form-control" id="reqCountry" value="Qatar" required>
                   </div>
                 </div>
                 <button type="submit" class="btn btn-primary w-100">Submit Manpower Request</button>
@@ -66,6 +71,11 @@
               <h6 class="mb-0 fw-bold">Registered Worker Directory</h6>
               <select class="form-select form-select-sm w-auto" id="categoryFilter" onchange="renderManpower()">
                 <option value="All">All Categories</option>
+                <option value="House Driver">House Driver</option>
+                <option value="Housemaid">Housemaid</option>
+                <option value="Private Gardener">Private Gardener</option>
+                <option value="Private Chef">Private Chef</option>
+                <option value="Cleaning Specialist">Cleaning Specialist</option>
                 <option value="Electrician">Electrician</option>
                 <option value="Plumber">Plumber</option>
                 <option value="Mason">Mason</option>
@@ -92,8 +102,35 @@
           </div>
         </div>
       </div>
+
+      <div class="card border-0 shadow-sm mt-4">
+        <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+          <div>
+            <h6 class="mb-0 fw-bold">Al Shaab Qatar Manpower Campaigns &amp; Domestic Services</h6>
+            <small class="text-muted">Domestic Visa Open (Driver, Housemaid, Private Gardener) • Contact: +974 3010 9954</small>
+          </div>
+          <span class="badge badge-approved">Qatar (+974) Active</span>
+        </div>
+        <div class="card-body">
+          <div class="row g-3" id="campaignGrid"></div>
+        </div>
+      </div>
     </div>
   </main>
+</div>
+
+<div class="modal fade" id="flyerModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h6 class="modal-title fw-bold" id="flyerModalTitle">Campaign Flyer</h6>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body text-center bg-light">
+        <img id="flyerModalImg" src="" alt="Campaign Flyer" class="img-fluid rounded shadow-sm" style="max-height:72vh;object-fit:contain;">
+      </div>
+    </div>
+  </div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
@@ -162,10 +199,116 @@
     );
     document.getElementById('manpowerAlert').innerHTML = `<div class="alert alert-${res.ok ? 'success' : 'danger'} py-2 mb-0">${res.msg}</div>`;
     if (res.ok) document.getElementById('manpowerForm').reset();
-    renderManpower();
-  });
+    const MANPOWER_CAMPAIGNS = [
+    { title: 'Qatar House Driver', category: 'House Driver', badge: 'Domestic Visa Open', salary: '1,500–1,800 QAR', desc: 'GCC experienced (Qatar, KSA, UAE, Bahrain, Kuwait, Oman). Original license required.', img: '../assets/uploads/manpower/qatar-house-driver.jpg' },
+    { title: 'Professional Chauffeur', category: 'House Driver', badge: 'VIP Family Service', salary: '1,500–1,800 QAR', desc: 'Safe driving, punctuality, and family privacy for distinguished households.', img: '../assets/uploads/manpower/chauffeur-driver.jpg' },
+    { title: 'Housemaid / Domestic Helper', category: 'Housemaid', badge: 'Domestic Visa Open', salary: 'Competitive QAR', desc: 'Trained & trusted domestic helpers for family households in Qatar.', img: '../assets/uploads/manpower/housemaid-services.jpg' },
+    { title: 'Private Gardener', category: 'Private Gardener', badge: 'Domestic Visa Open', salary: 'Competitive QAR', desc: 'Garden design, tree planting, trimming, and modern irrigation maintenance.', img: '../assets/uploads/manpower/private-gardener.jpg' },
+    { title: 'Private Chef / Cook', category: 'Private Chef', badge: 'Trained Culinary', salary: 'Competitive QAR', desc: 'Skilled family chefs with hygiene standards and diverse culinary experience.', img: '../assets/uploads/manpower/private-chef.jpg' },
+    { title: 'Cleaning & Housekeeping', category: 'Cleaning Specialist', badge: 'Homes & Offices', salary: 'Competitive QAR', desc: 'Villas, offices, floors, windows, and furniture deep-cleaning specialists.', img: '../assets/uploads/manpower/cleaning-services.jpg' },
+    { title: 'Skilled Overseas Workers', category: 'Electrician', badge: 'Hostel Share Benefit', salary: 'Qatar & GCC', desc: 'Free down payment on Al Shaab Lifetime Hostel Share for deployed workers.', img: '../assets/uploads/manpower/skilled-overseas-worker.jpg' }
+  ];
+
+  const flyerModal = new bootstrap.Modal(document.getElementById('flyerModal'));
+
+  function openFlyer(idx) {
+    const c = MANPOWER_CAMPAIGNS[idx];
+    if (!c) return;
+    document.getElementById('flyerModalTitle').textContent = `${c.title} — ${c.salary}`;
+    document.getElementById('flyerModalImg').src = c.img;
+    flyerModal.show();
+  }
+
+  function selectCampaignCategory(cat) {
+    document.getElementById('reqCategory').value = cat;
+    document.getElementById('reqCountry').value = 'Qatar';
+    document.getElementById('companyName').focus();
+  }
+
+  function renderCampaigns() {
+    document.getElementById('campaignGrid').innerHTML = MANPOWER_CAMPAIGNS.map((c, idx) => `
+      <div class="col-md-6 col-xl-3">
+        <div class="card h-100 border shadow-sm overflow-hidden">
+          <div style="height:175px;overflow:hidden;cursor:pointer;background:#0b1120;" onclick="openFlyer(${idx})">
+            <img src="${c.img}" alt="${c.title}" class="w-100 h-100" style="object-fit:cover;object-position:top;">
+          </div>
+          <div class="card-body p-3 d-flex flex-column justify-content-between">
+            <div>
+              <div class="d-flex justify-content-between align-items-start gap-1 mb-1">
+                <h6 class="fw-bold mb-0 small">${c.title}</h6>
+                <span class="badge badge-approved" style="font-size:0.65rem;">${c.badge}</span>
+              </div>
+              <div class="small text-primary fw-semibold mb-1">${c.salary}</div>
+              <p class="small text-muted mb-2" style="font-size:0.78rem;">${c.desc}</p>
+            </div>
+            <div class="d-flex gap-1">
+              <button type="button" class="btn btn-sm btn-outline-secondary flex-fill" onclick="openFlyer(${idx})">View Flyer</button>
+              <button type="button" class="btn btn-sm btn-primary flex-fill" onclick="selectCampaignCategory('${c.category}')">Request</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
 
   renderManpower();
+  renderCampaigns();
+  });
+
+  const MANPOWER_CAMPAIGNS = [
+    { title: 'Qatar House Driver', category: 'House Driver', badge: 'Domestic Visa Open', salary: '1,500–1,800 QAR', desc: 'GCC experienced (Qatar, KSA, UAE, Bahrain, Kuwait, Oman). Original license required.', img: '../assets/uploads/manpower/qatar-house-driver.jpg' },
+    { title: 'Professional Chauffeur', category: 'House Driver', badge: 'VIP Family Service', salary: '1,500–1,800 QAR', desc: 'Safe driving, punctuality, and family privacy for distinguished households.', img: '../assets/uploads/manpower/chauffeur-driver.jpg' },
+    { title: 'Housemaid / Domestic Helper', category: 'Housemaid', badge: 'Domestic Visa Open', salary: 'Competitive QAR', desc: 'Trained & trusted domestic helpers for family households in Qatar.', img: '../assets/uploads/manpower/housemaid-services.jpg' },
+    { title: 'Private Gardener', category: 'Private Gardener', badge: 'Domestic Visa Open', salary: 'Competitive QAR', desc: 'Garden design, tree planting, trimming, and modern irrigation maintenance.', img: '../assets/uploads/manpower/private-gardener.jpg' },
+    { title: 'Private Chef / Cook', category: 'Private Chef', badge: 'Trained Culinary', salary: 'Competitive QAR', desc: 'Skilled family chefs with hygiene standards and diverse culinary experience.', img: '../assets/uploads/manpower/private-chef.jpg' },
+    { title: 'Cleaning & Housekeeping', category: 'Cleaning Specialist', badge: 'Homes & Offices', salary: 'Competitive QAR', desc: 'Villas, offices, floors, windows, and furniture deep-cleaning specialists.', img: '../assets/uploads/manpower/cleaning-services.jpg' },
+    { title: 'Skilled Overseas Workers', category: 'Electrician', badge: 'Hostel Share Benefit', salary: 'Qatar & GCC', desc: 'Free down payment on Al Shaab Lifetime Hostel Share for deployed workers.', img: '../assets/uploads/manpower/skilled-overseas-worker.jpg' }
+  ];
+
+  const flyerModal = new bootstrap.Modal(document.getElementById('flyerModal'));
+
+  function openFlyer(idx) {
+    const c = MANPOWER_CAMPAIGNS[idx];
+    if (!c) return;
+    document.getElementById('flyerModalTitle').textContent = `${c.title} — ${c.salary}`;
+    document.getElementById('flyerModalImg').src = c.img;
+    flyerModal.show();
+  }
+
+  function selectCampaignCategory(cat) {
+    document.getElementById('reqCategory').value = cat;
+    document.getElementById('reqCountry').value = 'Qatar';
+    document.getElementById('companyName').focus();
+  }
+
+  function renderCampaigns() {
+    document.getElementById('campaignGrid').innerHTML = MANPOWER_CAMPAIGNS.map((c, idx) => `
+      <div class="col-md-6 col-xl-3">
+        <div class="card h-100 border shadow-sm overflow-hidden">
+          <div style="height:175px;overflow:hidden;cursor:pointer;background:#0b1120;" onclick="openFlyer(${idx})">
+            <img src="${c.img}" alt="${c.title}" class="w-100 h-100" style="object-fit:cover;object-position:top;">
+          </div>
+          <div class="card-body p-3 d-flex flex-column justify-content-between">
+            <div>
+              <div class="d-flex justify-content-between align-items-start gap-1 mb-1">
+                <h6 class="fw-bold mb-0 small">${c.title}</h6>
+                <span class="badge badge-approved" style="font-size:0.65rem;">${c.badge}</span>
+              </div>
+              <div class="small text-primary fw-semibold mb-1">${c.salary}</div>
+              <p class="small text-muted mb-2" style="font-size:0.78rem;">${c.desc}</p>
+            </div>
+            <div class="d-flex gap-1">
+              <button type="button" class="btn btn-sm btn-outline-secondary flex-fill" onclick="openFlyer(${idx})">View Flyer</button>
+              <button type="button" class="btn btn-sm btn-primary flex-fill" onclick="selectCampaignCategory('${c.category}')">Request</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  renderManpower();
+  renderCampaigns();
 </script>
 </body>
 </html>
